@@ -3,6 +3,15 @@
 Notable user-facing changes to lazyplan (`lpui`). Releases before 0.26.0 are
 documented on the [GitHub releases page](https://github.com/fluxion-dev/lazyplan/releases).
 
+## Unreleased
+
+### Changed
+
+- **The draft review screen renders each block as Markdown.** Headings, lists,
+  and inline styling in a draft's text now display formatted instead of as
+  literal Markdown, and `j`/`k` still move block focus. Annotations now anchor
+  to the focused block; quote-level selection is gone.
+
 ## v0.52.5 — 2026-11-25
 
 ### Added

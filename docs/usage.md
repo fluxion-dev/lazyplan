@@ -513,28 +513,27 @@ It deliberately carries no milestones or tasks; the agent derives those after
 the definition is approved. A document draft carries the full tree.
 
 The review screen puts the draft on the left and its annotations on the right.
-Every constituent part is a selectable block. A sketch exposes the title, why,
-what, and each criterion. A document also exposes its settings, each milestone
-title, description, settings, and criteria, and each task title, description,
-role, and criteria.
+Every constituent part is a focusable block, rendered as Markdown. A sketch
+exposes the title, why, what, and each criterion. A document also exposes its
+settings, each milestone title, description, settings, and criteria, and each
+task title, description, role, and criteria.
 
 | key | action |
 |---|---|
 | `j` / `k` | move block focus |
-| `a` | annotate the selected text, or the focused block |
+| `a` | annotate the focused block |
 | `p` / `P` | promote a clean document draft into the plan queue |
 | `enter` | view the focused annotation |
 | `x` / `d` | dismiss · delete an open annotation |
 | `r` / `escape` | refresh · back |
 
-Mouse selection anchors to the block and the exact quote. Press `a` to record
-a comment, question, or change. Saving it moves the draft to `revising` and
-wakes any agent running `lpui draft wait` on it; the agent revises the draft
-and answers each annotation. When no open annotations
-remain, the draft returns to `review`. Promotion refuses a sketch that has not
-been formalized, open annotations, invalid or stale documents, and a plan key
-that already belongs to a plan; it then creates the whole plan tree atomically
-and selects the new plan.
+Press `a` to record a comment, question, or change on the focused block.
+Saving it moves the draft to `revising` and wakes any agent running
+`lpui draft wait` on it; the agent revises the draft and answers each
+annotation. When no open annotations remain, the draft returns to `review`.
+Promotion refuses a sketch that has not been formalized, open annotations,
+invalid or stale documents, and a plan key that already belongs to a plan; it
+then creates the whole plan tree atomically and selects the new plan.
 
 On terminals narrower than 80 columns the annotation panel stacks under the
 document. The draft stays out of the plan queue and consumes no plan id until

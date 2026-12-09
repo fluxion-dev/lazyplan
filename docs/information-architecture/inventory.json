@@ -3215,7 +3215,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "P",
         "label": "Promote",
-        "line": "49",
+        "line": "47",
         "screen": "draft"
       },
       {
@@ -3223,7 +3223,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "U",
         "label": "Update",
-        "line": "53",
+        "line": "51",
         "screen": "draft"
       },
       {
@@ -3231,7 +3231,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "a",
         "label": "Annotate",
-        "line": "47",
+        "line": "45",
         "screen": "draft"
       },
       {
@@ -3239,7 +3239,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "d",
         "label": "Delete",
-        "line": "51",
+        "line": "49",
         "screen": "draft"
       },
       {
@@ -3247,7 +3247,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "escape",
         "label": "Back",
-        "line": "44",
+        "line": "42",
         "screen": "draft"
       },
       {
@@ -3255,7 +3255,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "j",
         "label": "Next block",
-        "line": "45",
+        "line": "43",
         "screen": "draft"
       },
       {
@@ -3263,7 +3263,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "k",
         "label": "Prev block",
-        "line": "46",
+        "line": "44",
         "screen": "draft"
       },
       {
@@ -3271,7 +3271,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "p",
         "label": "Promote",
-        "line": "48",
+        "line": "46",
         "screen": "draft"
       },
       {
@@ -3279,7 +3279,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "r",
         "label": "Refresh",
-        "line": "52",
+        "line": "50",
         "screen": "draft"
       },
       {
@@ -3287,7 +3287,7 @@
         "file": "src/lazyplan/presentation/tui/screens/draft.py",
         "key": "x",
         "label": "Dismiss",
-        "line": "50",
+        "line": "48",
         "screen": "draft"
       },
       {
@@ -3726,7 +3726,7 @@
           {
             "action": "update_prompt",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "53"
+            "line": "51"
           },
           {
             "action": "update_prompt",
@@ -3761,7 +3761,7 @@
           {
             "action": "annotate",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "47"
+            "line": "45"
           },
           {
             "action": "add",
@@ -3786,7 +3786,7 @@
           {
             "action": "delete_annotation",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "51"
+            "line": "49"
           },
           {
             "action": "delete",
@@ -3831,7 +3831,7 @@
           {
             "action": "back",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "44"
+            "line": "42"
           },
           {
             "action": "cancel",
@@ -3971,7 +3971,7 @@
           {
             "action": "promote",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "48"
+            "line": "46"
           },
           {
             "action": "refresh",
@@ -3996,7 +3996,7 @@
           {
             "action": "refresh",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "52"
+            "line": "50"
           },
           {
             "action": "refresh",
@@ -4066,7 +4066,7 @@
           {
             "action": "dismiss_annotation",
             "file": "src/lazyplan/presentation/tui/screens/draft.py",
-            "line": "50"
+            "line": "48"
           },
           {
             "action": "hub_toggle",

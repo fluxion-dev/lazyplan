@@ -183,12 +183,30 @@ if data["method"] != "uv" or not data["upgradeable"]:
     raise SystemExit(f"uv install not detected: {data['method']} {data['upgradeable']}")
 PY
 
+# pipx >= 1.19 refuses to reuse an environment whose interpreter sits under a
+# path another account can change, such as GitHub's /opt/hostedtoolcache.
+# Give pipx a trusted system interpreter so its --force upgrade path works.
+PIPX_PYTHON=""
+for candidate in /usr/bin/python3 /usr/local/bin/python3; do
+  if [[ -x "$candidate" ]] &&
+    "$candidate" -c 'import sys; raise SystemExit(sys.version_info < (3, 11))' 2>/dev/null; then
+    PIPX_PYTHON="$candidate"
+    break
+  fi
+done
+PIPX_PYTHON_ARG=""
+if [[ -n "$PIPX_PYTHON" ]]; then
+  PIPX_PYTHON_ARG="--python $PIPX_PYTHON"
+fi
+
 if [[ -n "$WHEEL" ]]; then
   echo "== pipx install $WHEEL =="
-  install_with_retry "pipx install $WHEEL" pipx install --quiet "$WHEEL"
+  install_with_retry "pipx install $WHEEL" \
+    pipx install --quiet $PIPX_PYTHON_ARG "$WHEEL"
 else
   echo "== pipx install $PKG==$VERSION =="
-  install_with_retry "pipx install $PKG==$VERSION" pipx install --quiet "$PKG==$VERSION"
+  install_with_retry "pipx install $PKG==$VERSION" \
+    pipx install --quiet $PIPX_PYTHON_ARG "$PKG==$VERSION"
 fi
 PIPX_LPUI="$PIPX_BIN_DIR/lpui"
 test -x "$PIPX_LPUI"
@@ -236,7 +254,8 @@ if data["method"] != "uv" or not data["upgradeable"]:
 PY
 
   echo "== upgrade pipx from $FROM_VERSION to $VERSION =="
-  install_with_retry "pipx install $PKG==$FROM_VERSION" pipx install --quiet "$PKG==$FROM_VERSION" --force
+  install_with_retry "pipx install $PKG==$FROM_VERSION" \
+    pipx install --quiet $PIPX_PYTHON_ARG "$PKG==$FROM_VERSION" --force
   [[ "$("$PIPX_LPUI" --version)" == "$FROM_VERSION" ]]
   "$PIPX_LPUI" upgrade
   [[ "$("$PIPX_LPUI" --version)" == "$VERSION" ]]

@@ -1,4 +1,4 @@
-"""Draft review screen: selectable blocks, annotations, and promotion."""
+"""Draft review screen: Markdown-rendered blocks, annotations, and promotion."""
 
 from __future__ import annotations
 
@@ -8,12 +8,10 @@ try:
     from textual.binding import Binding  # noqa: F401
     from textual.containers import Horizontal, Vertical, VerticalScroll  # noqa: F401
     from textual.screen import Screen  # noqa: F401
-    from textual.selection import Selection  # noqa: F401
     from textual.widgets import OptionList, Static  # noqa: F401
     from textual.widgets.option_list import Option  # noqa: F401
 
     from ..navigation import NAV_BINDINGS, NavigationMixin
-    from ..views.draft import anchor_from_selection
     from ..widgets.draft_document import DraftBlockBody, DraftBlockView
     from ..widgets.taskbar import Taskbar
     from .draft_forms import AnnotationForm
@@ -195,22 +193,8 @@ if _TEXTUAL_OK:
             focused = self.focused
             return focused if isinstance(focused, DraftBlockBody) else None
 
-        def _selected_bodies(self) -> list[tuple[DraftBlockBody, Selection]]:
-            return [
-                (widget, selection)
-                for widget, selection in self.selections.items()
-                if isinstance(widget, DraftBlockBody)
-            ]
-
         def current_anchor(self) -> DraftAnchor | None:
-            """The selected quote, else the focused block, else nothing."""
-            selected = self._selected_bodies()
-            if len(selected) > 1:
-                self.notify("select text within one draft block", timeout=4)
-                return None
-            if selected:
-                body, selection = selected[0]
-                return anchor_from_selection(body.block, selection)
+            """The focused block, or nothing when no block has focus."""
             focused = self._focused_body()
             if focused is not None:
                 return DraftAnchor(focused.block.key)
@@ -241,10 +225,10 @@ if _TEXTUAL_OK:
             bodies[max(index - 1, 0)].focus()
 
         def action_annotate(self) -> None:
-            """Open the annotation form for the current selection or block."""
+            """Open the annotation form for the focused block."""
             anchor = self.current_anchor()
             if anchor is None:
-                self.notify("select a block or some text first", timeout=4)
+                self.notify("focus a draft block first", timeout=4)
                 return
             label = self._block_label(anchor.block_key)
             self.app.push_screen(

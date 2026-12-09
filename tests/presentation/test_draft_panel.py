@@ -1,4 +1,4 @@
-"""The main-screen plan drafts panel: rows, selection, and guards."""
+"""The main-screen plan drafts panel: rows, blocks, and guards."""
 
 from __future__ import annotations
 
@@ -11,14 +11,10 @@ from lazyplan.services import drafts
 from lazyplan.store import Store
 
 try:
-    from textual.geometry import Offset
-    from textual.selection import Selection
     from textual.widgets import Button, Input, OptionList, Select, TextArea
 
     _TEXTUAL_OK = True
 except ImportError:  # pragma: no cover - textual not installed
-    Offset = None  # type: ignore[assignment]
-    Selection = None  # type: ignore[assignment]
     Button = Input = OptionList = Select = TextArea = None  # type: ignore[assignment,misc]
     _TEXTUAL_OK = False
 
@@ -156,6 +152,19 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             self.assertIn("Plan title [title]", labels)
             self.assertIn("Plan why [text]", labels)
 
+    async def test_blocks_render_their_markdown(self) -> None:
+        draft = drafts.create(self.store, document())
+        app = create_app(str(self.store.path))
+        async with app.run_test(size=(130, 40)) as pilot:
+            await pilot.pause()
+            app.open_draft(draft.id)
+            await pilot.pause()
+            bodies = list(app.screen.query(".draft-block-body"))
+            what = next(body for body in bodies if body.block.key == "plan:what")
+            kinds = {child.__class__.__name__ for child in what.children}
+            self.assertIn("MarkdownH2", kinds)
+            self.assertIn("MarkdownBulletList", kinds)
+
     async def test_current_anchor_uses_the_focused_block(self) -> None:
         draft = drafts.create(self.store, document())
         app = create_app(str(self.store.path))
@@ -171,43 +180,6 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             assert anchor is not None
             self.assertEqual(anchor.block_key, "plan:why")
             self.assertEqual(anchor.quote, "")
-
-    async def test_current_anchor_uses_selected_text(self) -> None:
-        draft = drafts.create(self.store, document())
-        app = create_app(str(self.store.path))
-        async with app.run_test(size=(130, 40)) as pilot:
-            await pilot.pause()
-            app.open_draft(draft.id)
-            await pilot.pause()
-            body = next(iter(app.screen.query(".draft-block-body")))
-            body.focus()
-            await pilot.pause()
-            selection = Selection.from_offsets(Offset(0, 0), Offset(4, 0))
-            app.screen.selections = {body: selection}
-            anchor = app.screen.current_anchor()
-            self.assertIsNotNone(anchor)
-            assert anchor is not None
-            self.assertEqual(anchor.block_key, "plan:title")
-            self.assertEqual(anchor.quote, "Demo")
-            self.assertEqual((anchor.start_offset, anchor.end_offset), (0, 4))
-
-    async def test_current_anchor_spans_lines(self) -> None:
-        draft = drafts.create(self.store, document(why="line one\nline two"))
-        app = create_app(str(self.store.path))
-        async with app.run_test(size=(130, 40)) as pilot:
-            await pilot.pause()
-            app.open_draft(draft.id)
-            await pilot.pause()
-            body = list(app.screen.query(".draft-block-body"))[1]
-            body.focus()
-            await pilot.pause()
-            selection = Selection.from_offsets(Offset(5, 0), Offset(4, 1))
-            app.screen.selections = {body: selection}
-            anchor = app.screen.current_anchor()
-            self.assertIsNotNone(anchor)
-            assert anchor is not None
-            self.assertEqual(anchor.quote, "one\nline")
-            self.assertEqual((anchor.start_offset, anchor.end_offset), (5, 13))
 
     async def test_j_and_k_move_block_focus(self) -> None:
         draft = drafts.create(self.store, document())
@@ -226,19 +198,7 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             await pilot.pause()
             self.assertIs(app.screen.focused, bodies[0])
 
-    async def test_a_selection_across_blocks_is_refused(self) -> None:
-        draft = drafts.create(self.store, document())
-        app = create_app(str(self.store.path))
-        async with app.run_test(size=(130, 40)) as pilot:
-            await pilot.pause()
-            app.open_draft(draft.id)
-            await pilot.pause()
-            bodies = list(app.screen.query(".draft-block-body"))
-            selection = Selection.from_offsets(Offset(0, 0), Offset(1, 0))
-            app.screen.selections = {bodies[0]: selection, bodies[1]: selection}
-            self.assertIsNone(app.screen.current_anchor())
-
-    async def test_annotation_form_saves_the_selected_quote(self) -> None:
+    async def test_annotation_form_saves_the_focused_block(self) -> None:
         draft = drafts.create(self.store, document())
         app = create_app(str(self.store.path))
         async with app.run_test(size=(130, 40)) as pilot:
@@ -248,8 +208,6 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             body = list(app.screen.query(".draft-block-body"))[1]
             body.focus()
             await pilot.pause()
-            selection = Selection.from_offsets(Offset(0, 0), Offset(3, 0))
-            app.screen.selections = {body: selection}
             app.screen.action_annotate()
             await pilot.pause()
             self.assertEqual(type(app.screen).__name__, "AnnotationForm")
@@ -264,8 +222,8 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(len(annotations), 1)
             self.assertEqual(annotations[0].kind, "change")
             self.assertEqual(annotations[0].body, "Sharpen this")
-            self.assertEqual(annotations[0].quote, "Why")
-            self.assertEqual((annotations[0].start_offset, annotations[0].end_offset), (0, 3))
+            self.assertEqual(annotations[0].quote, "")
+            self.assertEqual((annotations[0].start_offset, annotations[0].end_offset), (0, 0))
             self.assertEqual(self.store.get_draft(draft.id).status, "revising")
             self.assertIn("revising", str(app.screen.query_one("#draft-head").render()))
 
@@ -533,7 +491,8 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             self.assertIn("0/0 open", head)
             bodies = list(app.screen.query(".draft-block-body"))
             self.assertTrue(bodies)
-            self.assertIn("Demo plan", str(bodies[0].render()))
+            self.assertEqual(bodies[0].block.text, "Demo plan")
+            self.assertTrue(bodies[0].children)
             await pilot.press("escape")
             await pilot.pause()
             self.assertEqual(len(app.screen_stack), 1)
@@ -548,7 +507,8 @@ class TestDraftPanel(unittest.IsolatedAsyncioTestCase):
             head = str(app.screen.query_one("#draft-head").render())
             self.assertIn("sketch", head)
             bodies = list(app.screen.query(".draft-block-body"))
-            self.assertIn("Sketch title", str(bodies[0].render()))
+            self.assertEqual(bodies[0].block.text, "Sketch title")
+            self.assertTrue(bodies[0].children)
             app.screen.action_promote()
             await pilot.pause()
             self.assertEqual(type(app.screen).__name__, "DraftScreen")

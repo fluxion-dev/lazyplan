@@ -1,5 +1,5 @@
 {
-  "version": "0.50.0",
+  "version": "0.52.6",
   "generated": "2026-11-15",
   "groups": [
     {
@@ -212,36 +212,36 @@
       "height": 904
     },
     {
-      "id": "shell-theme-void",
+      "id": "shell-theme-ultramarine",
       "group": "shell",
-      "title": "Theme: void",
-      "state": "OLED-black theme",
-      "description": "The shell in the void theme, the high-contrast black palette for dark rooms.",
+      "title": "Theme: ultramarine",
+      "state": "Poster-black theme",
+      "description": "The shell in the ultramarine theme, the poster-black palette with one cobalt accent for dark rooms.",
       "lookFor": [
         "Are the accent colors still distinguishable?",
         "Does the border contrast hold up?",
         "Is the selected row obvious without color alone?"
       ],
       "keys": "t cycle theme",
-      "image": "shell-theme-void.png",
-      "webp": "shell-theme-void.webp",
+      "image": "shell-theme-ultramarine.png",
+      "webp": "shell-theme-ultramarine.webp",
       "width": 1604,
       "height": 904
     },
     {
-      "id": "shell-theme-latte",
+      "id": "shell-theme-ultramarine-light",
       "group": "shell",
-      "title": "Theme: latte",
-      "state": "Light theme",
-      "description": "The shell in the latte theme, the light palette for bright rooms and screen sharing.",
+      "title": "Theme: ultramarine-light",
+      "state": "Paper theme",
+      "description": "The shell in the ultramarine-light theme, the paper palette with cobalt reserved for fills and selection, for bright rooms and screen sharing.",
       "lookFor": [
-        "Does the light theme keep status colors legible?",
+        "Does the paper theme keep status tones legible?",
         "Are borders and dim text still readable?",
         "Is the diff and code text comfortable on light backgrounds?"
       ],
       "keys": "t cycle theme",
-      "image": "shell-theme-latte.png",
-      "webp": "shell-theme-latte.webp",
+      "image": "shell-theme-ultramarine-light.png",
+      "webp": "shell-theme-ultramarine-light.webp",
       "width": 1604,
       "height": 904
     },

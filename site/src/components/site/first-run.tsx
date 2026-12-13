@@ -64,7 +64,7 @@ export function FirstRun() {
         </Reveal>
 
         <Reveal delay={100} className="lg:order-1">
-          <ScreenshotFigure screen={SETUP} glow="gold" />
+          <ScreenshotFigure screen={SETUP} />
         </Reveal>
       </div>
     </Section>

@@ -87,7 +87,7 @@ export function ProofSection() {
         </Reveal>
 
         <Reveal delay={100}>
-          <ScreenshotFigure screen={PROOF_SCREEN} glow="cyan" marker="proof" />
+          <ScreenshotFigure screen={PROOF_SCREEN} marker="proof" />
         </Reveal>
       </div>
     </Section>

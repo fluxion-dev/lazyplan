@@ -38,7 +38,7 @@ export function Dispatch() {
         </Reveal>
 
         <Reveal delay={100}>
-          <ScreenshotFigure screen={DISPATCH} glow="cyan" />
+          <ScreenshotFigure screen={DISPATCH} />
         </Reveal>
       </div>
     </Section>

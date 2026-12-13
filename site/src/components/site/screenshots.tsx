@@ -86,7 +86,7 @@ export function Screenshots() {
                 width={active.width}
                 height={active.height}
                 alt={active.alt}
-                className="block h-auto w-full rounded-lg border border-border"
+                className="block h-auto w-full border border-border"
               />
               <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
                 <Button

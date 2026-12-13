@@ -90,7 +90,6 @@ export function Hero() {
 
       <ScreenshotFigure
         screen={HERO_COMPOSITE}
-        glow="gold"
         eager
         marker="hero"
         captionAlign="center"

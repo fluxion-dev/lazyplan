@@ -65,11 +65,11 @@ export function ProofSection() {
             intro={COPY.proof.intro}
             className="mb-8"
           />
-          <Card className="border-border bg-card/60">
+          <Card className="border-border bg-card">
             <CardContent className="grid gap-5 p-5 sm:grid-cols-2">
               {TRUST.map((item) => (
                 <div key={item.title} className="flex gap-3">
-                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-accent-soft">
+                  <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-none bg-secondary text-accent-soft">
                     <item.icon className="size-4" aria-hidden="true" />
                   </div>
                   <div>

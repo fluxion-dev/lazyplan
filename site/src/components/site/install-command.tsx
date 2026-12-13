@@ -61,7 +61,7 @@ export function InstallCommand() {
       padded={false}
       className="max-w-4xl pb-20 text-center md:pb-28"
     >
-      <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-accent-soft uppercase">
+      <p className="mb-3 font-mono text-xs font-semibold tracking-[0.18em] text-accent-soft uppercase">
         {COPY.install.eyebrow}
       </p>
       <h2 className="mb-4 text-3xl leading-headline font-bold tracking-headline text-foreground md:text-4xl">
@@ -71,11 +71,8 @@ export function InstallCommand() {
         {COPY.install.intro}
       </p>
 
-      <Card className="relative mx-auto max-w-md overflow-hidden border-border bg-card/70 text-left">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
-        />
+      <Card className="relative mx-auto max-w-md overflow-hidden border-border bg-card text-left">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-primary" />
         <CardContent className="flex items-center gap-2">
           <Terminal className="size-5 shrink-0 text-accent-soft" aria-hidden="true" />
           <code

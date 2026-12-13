@@ -52,7 +52,7 @@ export function Footer() {
                     "'Archivo Narrow','Arial Narrow','Liberation Sans Narrow',sans-serif",
                 }}
               >
-                lazyplan<span className="text-[#2735ff]">.</span>
+                lazyplan<span className="text-primary">.</span>
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm text-pretty text-muted-foreground">
@@ -64,7 +64,7 @@ export function Footer() {
           </div>
           {GROUPS.map((group) => (
             <div key={group.title}>
-              <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-accent-soft uppercase">
+              <p className="mb-3 font-mono text-xs font-semibold tracking-[0.16em] text-accent-soft uppercase">
                 {group.title}
               </p>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">

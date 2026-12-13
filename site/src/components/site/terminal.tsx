@@ -15,7 +15,7 @@ export function Terminal({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg border border-border bg-background",
+        "overflow-hidden rounded-none border border-border bg-background",
         className
       )}
     >

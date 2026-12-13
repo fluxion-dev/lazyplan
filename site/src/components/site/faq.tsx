@@ -37,7 +37,7 @@ export function Faq() {
         <Accordion
           type="single"
           collapsible
-          className="w-full rounded-2xl border border-border bg-card/60 px-6"
+          className="w-full rounded-none border border-border bg-card px-6"
         >
           {FAQ.map((item) => (
             <AccordionItem key={item.question} value={item.question}>

@@ -22,7 +22,7 @@ export function WaysToWork() {
         className="max-w-3xl"
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card className="border-border bg-card/70 shadow-lg shadow-black/30 md:p-2">
+        <Card className="border-border bg-card md:p-2">
           <CardHeader className="px-4 pt-4 md:px-6 md:pt-6">
             <Badge variant="secondary" className="mb-2 w-fit gap-1.5">
               <UserRound aria-hidden="true" />
@@ -31,7 +31,7 @@ export function WaysToWork() {
             <CardTitle className="text-lg">Ask for a plan.</CardTitle>
           </CardHeader>
           <div className="flex flex-col gap-4 px-4 pb-4 md:px-6 md:pb-6">
-            <blockquote className="m-0 rounded-lg border-l-2 border-primary/70 bg-secondary/50 px-4 py-3 text-[0.95rem] text-muted-foreground">
+            <blockquote className="m-0 rounded-none border-l-2 border-primary bg-secondary px-4 py-3 text-[0.95rem] text-muted-foreground">
               <span className="font-semibold text-foreground">You:</span> Add a
               plan for passwordless sign-in. Cover magic links, passkeys, and the
               migration. Break it into reviewable tasks.
@@ -48,7 +48,7 @@ created P1 'Passwordless sign-in':
           </div>
         </Card>
 
-        <Card className="border-border bg-card/70 shadow-lg shadow-black/30 md:p-2">
+        <Card className="border-border bg-card md:p-2">
           <CardHeader className="px-4 pt-4 md:px-6 md:pt-6">
             <Badge variant="secondary" className="mb-2 w-fit gap-1.5">
               <Bot aria-hidden="true" />
@@ -57,7 +57,7 @@ created P1 'Passwordless sign-in':
             <CardTitle className="text-lg">Hand off one task.</CardTitle>
           </CardHeader>
           <div className="flex flex-col gap-4 px-4 pb-4 md:px-6 md:pb-6">
-            <blockquote className="m-0 rounded-lg border-l-2 border-primary/70 bg-secondary/50 px-4 py-3 text-[0.95rem] text-muted-foreground">
+            <blockquote className="m-0 rounded-none border-l-2 border-primary bg-secondary px-4 py-3 text-[0.95rem] text-muted-foreground">
               <span className="font-semibold text-foreground">
                 Executor subagent:
               </span>{" "}
@@ -78,7 +78,7 @@ T4 done`}
           </div>
         </Card>
 
-        <Card className="border-border bg-card/70 shadow-lg shadow-black/30 md:p-2">
+        <Card className="border-border bg-card md:p-2">
           <CardHeader className="px-4 pt-4 md:px-6 md:pt-6">
             <Badge variant="secondary" className="mb-2 w-fit gap-1.5">
               <Layers aria-hidden="true" />
@@ -87,7 +87,7 @@ T4 done`}
             <CardTitle className="text-lg">Run the lanes.</CardTitle>
           </CardHeader>
           <div className="flex flex-col gap-4 px-4 pb-4 md:px-6 md:pb-6">
-            <blockquote className="m-0 rounded-lg border-l-2 border-primary/70 bg-secondary/50 px-4 py-3 text-[0.95rem] text-muted-foreground">
+            <blockquote className="m-0 rounded-none border-l-2 border-primary bg-secondary px-4 py-3 text-[0.95rem] text-muted-foreground">
               <span className="font-semibold text-foreground">You:</span> Two
               lanes can run at once. Implement the read path while a docs lane
               writes the guide, then integrate both.

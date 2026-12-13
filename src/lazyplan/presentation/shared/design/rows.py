@@ -56,7 +56,6 @@ def _render_row(
     *,
     attention: bool = False,
     review: bool = False,
-    emoji: bool = True,
 ) -> str:
     """Render one TUI row: id, title, progress, and the right-rail mark."""
     _letter, title_attr = _CORE_SPEC[kind]
@@ -64,7 +63,7 @@ def _render_row(
     title = getattr(obj, title_attr)
     if badge:
         title = f"{title} {badge}"
-    mark = status_mark(_row_state(obj, attention, review), emoji=emoji)
+    mark = status_mark(_row_state(obj, attention, review))
     prefix_rich = f"[dim]{id_part}[/] "
     prefix_plain = f"{id_part} "
     row_width = DEFAULT_ROW_WIDTH if width is None else width
@@ -111,7 +110,6 @@ def plan_row(
     worktrees: int = 0,
     *,
     review: bool = False,
-    emoji: bool = True,
 ) -> str:
     """TUI plan row (Rich markup): one status mark, id, title, and count."""
     stats = RowStats(progress=progress)
@@ -123,7 +121,6 @@ def plan_row(
         badge="wt" if worktrees else "",
         attention=attention,
         review=review,
-        emoji=emoji,
     )
 
 
@@ -138,12 +135,10 @@ def milestone_row(
     progress: tuple[int, int] | None = None,
     width: int | None = None,
     attention: bool = False,
-    *,
-    emoji: bool = True,
 ) -> str:
     """TUI milestone row (Rich markup): one status mark, id, title, and count."""
     stats = RowStats(progress=progress)
-    return _render_row("milestone", s, stats, width, attention=attention, emoji=emoji)
+    return _render_row("milestone", s, stats, width, attention=attention)
 
 
 def task_label(t: Task, store: InsightsPort | None = None, dot: str = "plain") -> str:
@@ -161,12 +156,10 @@ def task_row(
     t: Task,
     width: int | None = None,
     attention: bool = False,
-    *,
-    emoji: bool = True,
 ) -> str:
     """TUI task row (Rich markup): one status mark, id, and title."""
     stats = RowStats()
-    return _render_row("task", t, stats, width, attention=attention, emoji=emoji)
+    return _render_row("task", t, stats, width, attention=attention)
 
 
 def _draft_state(draft: PlanDraft) -> str:
@@ -187,8 +180,6 @@ def draft_row(
     open_count: int,
     total_count: int,
     width: int | None = None,
-    *,
-    emoji: bool = True,
 ) -> str:
     """TUI draft row (Rich markup): id + title + open/total and revising."""
     prefix_rich = f"[dim]D{draft.id}[/] "

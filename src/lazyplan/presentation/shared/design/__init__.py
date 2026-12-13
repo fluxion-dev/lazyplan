@@ -78,16 +78,12 @@ from .rows import plan_label as plan_label
 from .rows import plan_row as plan_row
 from .rows import task_label as task_label
 from .rows import task_row as task_row
-from .status import EMOJI_MIN_WIDTH as EMOJI_MIN_WIDTH
-from .status import STATUS_EMOJI as STATUS_EMOJI
 from .status import STATUS_FALLBACK as STATUS_FALLBACK
 from .status import STATUS_GLYPH as STATUS_GLYPH
 from .status import STATUS_LABEL as STATUS_LABEL
 from .status import STATUS_MARKS as STATUS_MARKS
 from .status import StatusMark as StatusMark
-from .status import ascii_safe_environment as ascii_safe_environment
 from .status import cell_width as cell_width
-from .status import emoji_enabled as emoji_enabled
 from .status import mark_width as mark_width
 from .status import status_key as status_key
 from .status import status_label as status_label
@@ -128,7 +124,6 @@ __all__ = [
     "EMPTY_NO_PLANS",
     "EMPTY_NO_PLANS_HINT",
     "EMPTY_NO_PLANS_TITLE",
-    "EMOJI_MIN_WIDTH",
     "EMPTY_PLAN_DRAFTS_HINT",
     "EMPTY_PLAN_DRAFTS_TITLE",
     "EMPTY_PLAN_QUEUE_HINT",
@@ -158,7 +153,6 @@ __all__ = [
     "RowStats",
     "SECTION_ICON",
     "STATUS_ANSI",
-    "STATUS_EMOJI",
     "STATUS_FALLBACK",
     "STATUS_GLYPH",
     "STATUS_LABEL",
@@ -167,9 +161,7 @@ __all__ = [
     "STATE_ICON",
     "StatusMark",
     "TASK",
-    "ascii_safe_environment",
     "cell_width",
-    "emoji_enabled",
     "escape_markdown",
     "escape_markup",
     "draft_label",

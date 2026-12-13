@@ -1,4 +1,4 @@
-"""One status language: emoji, fallback glyph, label, and review semantics."""
+"""One status language: single-cell glyph, label, and review semantics."""
 
 from __future__ import annotations
 
@@ -6,48 +6,50 @@ import unittest
 
 from lazyplan.core.entities import Status
 from lazyplan.presentation.shared import design
+from lazyplan.presentation.shared.design.status import RAIL_WIDTH
 
 
 class StatusMapTest(unittest.TestCase):
-    def test_every_state_has_an_emoji_glyph_and_label(self) -> None:
+    def test_every_state_has_a_glyph_and_label(self) -> None:
         expected = {
-            "todo": ("📝", "○", "not-started"),
-            "doing": ("🔨", "◐", "doing"),
-            "review": ("🔍", "?", "review"),
-            "blocked": ("🚧", "!", "blocked"),
-            "done": ("✅", "●", "done"),
+            "todo": ("○", "not-started"),
+            "doing": ("◐", "doing"),
+            "review": ("?", "review"),
+            "blocked": ("!", "blocked"),
+            "done": ("●", "done"),
         }
-        for state, (emoji, glyph, label) in expected.items():
+        for state, (glyph, label) in expected.items():
             with self.subTest(state=state):
-                self.assertEqual(design.status_mark(state), emoji)
-                self.assertEqual(design.status_mark(state, emoji=False), glyph)
+                self.assertEqual(design.status_mark(state), glyph)
                 self.assertEqual(design.status_label(state), label)
-                self.assertEqual(design.STATUS_EMOJI[state], emoji)
                 self.assertEqual(design.STATUS_FALLBACK[state], glyph)
                 self.assertEqual(design.STATUS_LABEL[state], label)
 
     def test_unknown_state_uses_the_review_mark(self) -> None:
-        self.assertEqual(design.status_mark("mystery"), "🔍")
-        self.assertEqual(design.status_mark("mystery", emoji=False), "?")
+        self.assertEqual(design.status_mark("mystery"), "?")
 
     def test_lifecycle_status_accepts_the_enum(self) -> None:
-        self.assertEqual(design.status_mark(Status.DOING), "🔨")
-        self.assertEqual(design.status_mark(Status.DONE), "✅")
+        self.assertEqual(design.status_mark(Status.DOING), "◐")
+        self.assertEqual(design.status_mark(Status.DONE), "●")
 
-    def test_fallback_glyphs_are_one_cell(self) -> None:
+    def test_glyphs_are_one_cell(self) -> None:
         for state in design.STATUS_FALLBACK:
             with self.subTest(state=state):
-                self.assertEqual(len(design.status_mark(state, emoji=False)), 1)
+                self.assertEqual(len(design.status_mark(state)), 1)
 
-    def test_emoji_are_two_cells(self) -> None:
+    def test_glyphs_are_one_display_cell(self) -> None:
         try:
             from rich.cells import cell_len
         except ImportError:  # pragma: no cover - rich ships with the TUI venv only
             self.skipTest("rich not installed")
 
-        for state in design.STATUS_EMOJI:
+        for state in design.STATUS_FALLBACK:
             with self.subTest(state=state):
-                self.assertEqual(cell_len(design.status_mark(state)), 2)
+                self.assertEqual(cell_len(design.status_mark(state)), 1)
+
+    def test_the_rail_is_one_cell(self) -> None:
+        self.assertEqual(RAIL_WIDTH, 1)
+        self.assertEqual(design.mark_width(), 1)
 
 
 class StatusStateTest(unittest.TestCase):
@@ -74,29 +76,6 @@ class StatusStateTest(unittest.TestCase):
     def test_review_and_blocked_can_be_passed_as_states(self) -> None:
         self.assertEqual(design.status_state("review"), "review")
         self.assertEqual(design.status_state("blocked"), "blocked")
-
-
-class EmojiSupportTest(unittest.TestCase):
-    def test_emoji_need_a_wide_terminal(self) -> None:
-        self.assertFalse(design.emoji_enabled(design.EMOJI_MIN_WIDTH - 1, ascii_safe=False))
-        self.assertTrue(design.emoji_enabled(design.EMOJI_MIN_WIDTH, ascii_safe=False))
-
-    def test_ascii_safe_wins_at_any_width(self) -> None:
-        for width in (40, 80, 160, None):
-            with self.subTest(width=width):
-                self.assertFalse(design.emoji_enabled(width, ascii_safe=True))
-
-    def test_wide_utf8_gets_emoji(self) -> None:
-        self.assertTrue(design.emoji_enabled(120, ascii_safe=False))
-
-    def test_dumb_terminal_is_ascii_safe(self) -> None:
-        import os
-        from unittest import mock
-
-        with mock.patch.dict(os.environ, {"TERM": "dumb"}):
-            self.assertTrue(design.ascii_safe_environment())
-        with mock.patch.dict(os.environ, {"TERM": "xterm-256color"}):
-            self.assertFalse(design.ascii_safe_environment())
 
 
 class CliStatusWordTest(unittest.TestCase):

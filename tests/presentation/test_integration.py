@@ -42,14 +42,14 @@ class TestCombinedSurfaces(RefreshCase):
         body = app.query_one("#agents-body", Static)  # type: ignore[attr-defined]
         return Text.from_markup(str(body.content)).plain
 
-    def assert_task_row(self, app: object, task: object, mark: str = "📝") -> None:
+    def assert_task_row(self, app: object, task: object, mark: str = "○") -> None:
         """A task row is one status mark, its id, and its title."""
         text = self.plain_row(app, ("task", task.id)).strip()  # type: ignore[attr-defined]
         tokens = text.split()
         self.assertEqual(tokens[-1], mark)
         self.assertEqual(tokens[0], f"T{task.id}")
         self.assertEqual(" ".join(tokens[1:-1]), task.title)
-        for banned in ("○", "◐", "●", "@", "◉", "⚑", "!", "0/", "doing", "blocked", "review"):
+        for banned in ("@", "◉", "⚑", "0/", "doing", "blocked", "review"):
             self.assertNotIn(banned, text)
 
     async def test_writes_keep_the_tree_task_rows_and_agents_in_step(self) -> None:
@@ -93,10 +93,10 @@ class TestCombinedSurfaces(RefreshCase):
 
             # Every visible task row keeps the milestone shape.
             for task, mark in (
-                (self.task, "📝"),
-                (second, "🔨"),
-                (blocked, "🚧"),
-                (added, "📝"),
+                (self.task, "○"),
+                (second, "◐"),
+                (blocked, "!"),
+                (added, "○"),
             ):
                 self.assert_task_row(app, self.store.get_task(task.id), mark=mark)
             self.assertTrue(app._row_nodes[plan_key].is_expanded)

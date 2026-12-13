@@ -67,7 +67,6 @@ if _TEXTUAL_OK:
             super().__init__()
             self.store = store
             self.entries: list[HubEntry] = []
-            self._emoji = True
 
         @property
         def source_parent(self) -> tuple[str, int] | None:
@@ -75,9 +74,8 @@ if _TEXTUAL_OK:
             return None
 
         def _mark(self, state: str) -> str:
-            """One status mark using the shell's live emoji decision."""
-            emoji = getattr(getattr(self.app, "state", None), "emoji", True)
-            return status_mark(state, emoji=bool(emoji))
+            """The single-cell status glyph for one state."""
+            return status_mark(state)
 
         def compose(self) -> ComposeResult:
             with Vertical(id="hub-page"):
@@ -101,17 +99,10 @@ if _TEXTUAL_OK:
             apply_classes(self, classes_for(width), ("compact", "wide"))
 
         def on_resize(self, event: events.Resize | None = None) -> None:
-            """Keep the split in step with the width and re-render status marks."""
+            """Keep the split in step with the width."""
             self._apply_size(self.size.width if event is None else event.size.width)
-            emoji = bool(getattr(getattr(self.app, "state", None), "emoji", True))
-            if emoji == self._emoji or not self.entries:
-                self._emoji = emoji
-                return
-            self._emoji = emoji
-            self._reload()
 
         def _reload(self) -> None:
-            self._emoji = bool(getattr(getattr(self.app, "state", None), "emoji", True))
             entries = self.load_entries()
             self.entries = entries
             options = self.query_one("#hub-list", OptionList)

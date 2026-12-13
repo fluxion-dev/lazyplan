@@ -155,7 +155,7 @@ class ReconcileMixin:
         """Relabel one surviving row; return True when its text changed."""
         app = self.app
         app._row_specs[key] = spec
-        text = spec.markup(self.row_width(tree, spec.depth), emoji=app.state.emoji)
+        text = spec.markup(self.row_width(tree, spec.depth))
         if app._row_labels.get(key) == text:
             return False
         app._row_labels[key] = text

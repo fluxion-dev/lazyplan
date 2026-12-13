@@ -150,7 +150,7 @@ class SetupWizardPilotTest(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(screen.query_one("#setup-pointer", Checkbox).value)
             await screen._select([s.key for s in screen._steps].index("appearance"))
             await pilot.pause()
-            self.assertEqual(screen.query_one("#setup-theme", Select).value, "lazyplan-void")
+            self.assertEqual(screen.query_one("#setup-theme", Select).value, "ultramarine")
 
 
 if __name__ == "__main__":

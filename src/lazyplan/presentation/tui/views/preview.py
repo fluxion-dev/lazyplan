@@ -130,13 +130,11 @@ def _title(
     oid: int,
     obj: dict[str, Any],
     full: dict[str, Any],
-    *,
-    emoji: bool = True,
 ) -> tuple[str, str]:
     """The title alone plus one dim line of ids, counts, and state."""
     title = str(obj.get("title", obj.get("name", "")))
     header = f"[bold]{escape_markup(title)}[/]"
-    return header, _meta_line(kind, oid, obj, full, emoji=emoji)
+    return header, _meta_line(kind, oid, obj, full)
 
 
 def _done(rows: list[dict[str, Any]]) -> int:
@@ -148,8 +146,6 @@ def _meta_line(
     oid: int,
     obj: dict[str, Any],
     full: dict[str, Any],
-    *,
-    emoji: bool = True,
 ) -> str:
     """One dim context line: ids, counts, and state for the selected level."""
     if kind == "plan":
@@ -176,7 +172,7 @@ def _meta_line(
             str(obj.get("status", "")),
             blocked=bool(obj.get("blocked")),
         )
-        parts = [f"T{oid}", f"M{obj.get('milestone_id')}", status_mark(state, emoji=emoji)]
+        parts = [f"T{oid}", f"M{obj.get('milestone_id')}", status_mark(state)]
         role = str(obj.get("role", "") or "")
         if role and role != DEFAULT_AGENT_ROLE:
             parts.append(role)
@@ -216,21 +212,20 @@ def milestones_block(milestones: list[dict[str, Any]]) -> PreviewBlock | None:
     return PreviewBlock(f"milestones {len(milestones)}", tuple(lines))
 
 
-def _task_state(task: dict[str, Any], *, emoji: bool = True) -> str:
+def _task_state(task: dict[str, Any]) -> str:
     state = status_state(
         str(task.get("status", "")),
         blocked=bool(task.get("blocked")),
     )
-    return status_mark(state, emoji=emoji)
+    return status_mark(state)
 
 
-def tasks_block(tasks: list[dict[str, Any]], *, emoji: bool = True) -> PreviewBlock | None:
+def tasks_block(tasks: list[dict[str, Any]]) -> PreviewBlock | None:
     """Every task under the selected milestone, as one mark, id, and title."""
     if not tasks:
         return None
     lines = [
-        _child_row("T", task.get("id"), task.get("title", ""), _task_state(task, emoji=emoji))
-        for task in tasks
+        _child_row("T", task.get("id"), task.get("title", ""), _task_state(task)) for task in tasks
     ]
     return PreviewBlock(f"tasks {len(tasks)}", tuple(lines))
 
@@ -356,11 +351,9 @@ def worktrees_block(full: dict[str, Any]) -> PreviewBlock | None:
 def build_plan(
     full: dict[str, Any],
     oid: int,
-    *,
-    emoji: bool = True,
 ) -> PreviewDocument:
     obj = full.get("plan", {})
-    header, meta_line = _title("plan", oid, obj, full, emoji=emoji)
+    header, meta_line = _title("plan", oid, obj, full)
     blocks: list[PreviewBlock] = []
     blocks.append(details_block("why", obj.get("goal")))
     blocks.append(details_block("what", obj.get("description")))
@@ -388,14 +381,12 @@ def build_plan(
 def build_milestone(
     full: dict[str, Any],
     oid: int,
-    *,
-    emoji: bool = True,
 ) -> PreviewDocument:
     obj = full.get("milestone", {})
-    header, meta_line = _title("milestone", oid, obj, full, emoji=emoji)
+    header, meta_line = _title("milestone", oid, obj, full)
     blocks: list[PreviewBlock] = []
     blocks.append(details_block("details", obj.get("description")))
-    tasks = tasks_block(_milestone_tasks(full), emoji=emoji)
+    tasks = tasks_block(_milestone_tasks(full))
     if tasks is not None:
         blocks.append(tasks)
     acceptance = acceptance_block(full.get("criteria", []))
@@ -407,11 +398,9 @@ def build_milestone(
 def build_task(
     full: dict[str, Any],
     oid: int,
-    *,
-    emoji: bool = True,
 ) -> PreviewDocument:
     obj = full.get("task", {})
-    header, meta_line = _title("task", oid, obj, full, emoji=emoji)
+    header, meta_line = _title("task", oid, obj, full)
     blocks: list[PreviewBlock] = []
     blocks.append(details_block("details", obj.get("description")))
     proof = proof_block(full.get("criteria", []))
@@ -424,12 +413,10 @@ def build_preview(
     kind: str,
     oid: int,
     full: dict[str, Any],
-    *,
-    emoji: bool = True,
 ) -> PreviewDocument:
     """Build the document for one selected row."""
     if kind == "plan":
-        return build_plan(full, oid, emoji=emoji)
+        return build_plan(full, oid)
     if kind == "milestone":
-        return build_milestone(full, oid, emoji=emoji)
-    return build_task(full, oid, emoji=emoji)
+        return build_milestone(full, oid)
+    return build_task(full, oid)

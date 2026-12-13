@@ -40,10 +40,8 @@ def claim_line(
     claim: dict[str, Any],
     now: float,
     width: int | None = None,
-    *,
-    emoji: bool = True,
 ) -> str:
-    """One row: ``🔨 @actor T12 task title · P3 plan title · 5m``.
+    """One row: ``◐ @actor T12 task title · P3 plan title · 5m``.
 
     A narrow row drops the plan title (then the task) instead of painting past
     the panel, so a 40-column terminal still reads the actor and task.
@@ -52,7 +50,7 @@ def claim_line(
     task_id = f"T{claim['task_id']}"
     plan_id = f"P{claim['plan_id']}"
     elapsed = age(float(claim["started_at"]), now)
-    mark = status_mark("doing", emoji=emoji)
+    mark = status_mark("doing")
     prefix = f"{mark} @{actor} {task_id} "
     if width is None:
         task, plan = _titles(str(claim["task_title"]), str(claim["plan_title"]), None)

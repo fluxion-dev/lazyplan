@@ -25,9 +25,9 @@ class RowSpec:
     depth: int
     status: Status | None
 
-    def markup(self, width: int, *, emoji: bool = True) -> str:
+    def markup(self, width: int) -> str:
         """Return this row's Rich markup at *width* cells."""
-        return self.render(width=width, emoji=emoji)
+        return self.render(width=width)
 
 
 def plan_spec(

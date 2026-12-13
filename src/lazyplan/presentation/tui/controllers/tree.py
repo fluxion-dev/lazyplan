@@ -348,6 +348,6 @@ class TreeController(ExpansionMixin, LazyBranchMixin, ReconcileMixin, PollMixin)
 
     def render_row(self, key: tuple[str, int], spec: RowSpec, tree: Tree) -> str:
         """Render and cache one row at the current tree width."""
-        text = spec.markup(self.row_width(tree, spec.depth), emoji=self.app.state.emoji)
+        text = spec.markup(self.row_width(tree, spec.depth))
         self.app._row_labels[key] = text
         return text

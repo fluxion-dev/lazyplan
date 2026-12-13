@@ -33,7 +33,7 @@ class GitDocumentTest(unittest.TestCase):
         body = document.render()
         self.assertIn("⎇ web", body)
         self.assertIn("main", body)
-        self.assertIn("○ clean", body)
+        self.assertIn("□ clean", body)
         self.assertIn("↑2 ↓1", body)
         self.assertIn("1 repos", document.summary)
 
@@ -54,7 +54,7 @@ class GitDocumentTest(unittest.TestCase):
         }
         states = [{"name": "web", "branch": "", "dirty": True, "detached": True}]
         body = build_git(full, states).render()
-        self.assertIn("⊘ detached", body)
+        self.assertIn("⊠ detached", body)
         self.assertIn("◆ aaaaaaaaaaaa", body)
         self.assertIn("2 files", body)
         self.assertIn("stale", body)

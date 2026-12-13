@@ -80,36 +80,46 @@ def _palette(
     )
 
 
+#: Every Unicode palette draws the same lifecycle glyphs; only ``ascii``
+#: uses its compatibility marks instead.
+_LIFECYCLE = ("○", "◐", "●")
+
+#: classic and blocks share one section rail.
+_RAIL_SECTION = (
+    "◆",
+    "◇",
+    "◇",
+    "▸",
+    "▣",
+    "▌",
+    "▐",
+    "▄",
+    "⎇",
+    "■",
+    "◆",
+    "⇄",
+    "◇",
+    "▸",
+)
+
+#: classic, blocks, and marks read checkout state the same way.
+_CLEAN_STATE = ("□", "■", "⊠")
+
 CLASSIC = _palette(
     "classic",
     "Classic",
     icons=("■", "▣", "□", "▶", "▲", "▪"),
-    status=("○", "◐", "●"),
+    status=_LIFECYCLE,
     kind=("■", "□", "▸"),
-    section=(
-        "◆",
-        "◇",
-        "◇",
-        "▸",
-        "▣",
-        "▌",
-        "▐",
-        "▄",
-        "⎇",
-        "■",
-        "◆",
-        "⇄",
-        "◇",
-        "▸",
-    ),
-    state=("□", "■", "⊠"),
+    section=_RAIL_SECTION,
+    state=_CLEAN_STATE,
 )
 
 ORBIT = _palette(
     "orbit",
     "Orbit",
     icons=("◼", "▣", "▢", "›", "▲", "∙"),
-    status=("○", "◐", "●"),
+    status=_LIFECYCLE,
     kind=("◼", "▢", "›"),
     section=(
         "◼",
@@ -134,32 +144,17 @@ BLOCKS = _palette(
     "blocks",
     "Blocks",
     icons=("■", "▣", "□", "▸", "▲", "▬"),
-    status=("○", "◐", "●"),
+    status=_LIFECYCLE,
     kind=("◆", "◇", "▸"),
-    section=(
-        "◆",
-        "◇",
-        "◇",
-        "▸",
-        "▣",
-        "▌",
-        "▐",
-        "▄",
-        "⎇",
-        "■",
-        "◆",
-        "⇄",
-        "◇",
-        "▸",
-    ),
-    state=("□", "■", "⊠"),
+    section=_RAIL_SECTION,
+    state=_CLEAN_STATE,
 )
 
 MARKS = _palette(
     "marks",
     "Marks",
     icons=("◆", "▣", "□", "▶", "▲", "▬"),
-    status=("○", "◐", "●"),
+    status=_LIFECYCLE,
     kind=("◆", "◇", "›"),
     section=(
         "◆",
@@ -177,7 +172,7 @@ MARKS = _palette(
         "◇",
         "›",
     ),
-    state=("□", "■", "⊠"),
+    state=_CLEAN_STATE,
 )
 
 ASCII = _palette(

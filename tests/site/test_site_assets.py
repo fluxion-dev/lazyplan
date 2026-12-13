@@ -111,14 +111,7 @@ class TestLogoMark(unittest.TestCase):
 
     def test_wordmark_dot_is_cobalt_not_brand_gold(self):
         for name in ("header", "footer"):
-            path = (
-                ROOT
-                / "site"
-                / "src"
-                / "components"
-                / "site"
-                / f"{name}.tsx"
-            )
+            path = ROOT / "site" / "src" / "components" / "site" / f"{name}.tsx"
             text = path.read_text(encoding="utf-8")
             with self.subTest(component=name):
                 self.assertIn("./logo.svg", text)

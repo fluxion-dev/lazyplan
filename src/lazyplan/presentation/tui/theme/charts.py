@@ -24,8 +24,8 @@ def chart_color(app: App, token: str = "lp-chart-bar") -> str:
     if token == "lp-chart-label":
         return "white" if dark else "black"
     if token == "lp-chart-bar":
-        return "green+" if dark else "green"
-    return "green"
+        return "blue+" if dark else "blue"
+    return "blue"
 
 
 def lane_color(app: App, index: int) -> str:

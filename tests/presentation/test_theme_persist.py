@@ -52,8 +52,8 @@ class ThemeChoiceTest(unittest.TestCase):
     def test_aliases_resolve_to_canonical_names(self) -> None:
         for raw, expected in (
             ("dark", themes.DARK_NAME),
-            ("void", themes.VOID_NAME),
-            ("oled", themes.VOID_NAME),
+            ("void", themes.DARK_NAME),
+            ("oled", themes.DARK_NAME),
             ("latte", themes.LIGHT_NAME),
             ("lazyplan_light", themes.LIGHT_NAME),
             ("nope", themes.DARK_NAME),
@@ -62,12 +62,12 @@ class ThemeChoiceTest(unittest.TestCase):
                 self.assertEqual(themes.choose_theme(raw), expected)
 
     def test_a_remembered_theme_applies_without_the_environment(self) -> None:
-        self.assertEqual(themes.choose_theme(themes.VOID_NAME), themes.VOID_NAME)
+        self.assertEqual(themes.choose_theme(themes.DARK_NAME), themes.DARK_NAME)
         self.assertEqual(themes.choose_theme("latte"), themes.LIGHT_NAME)
 
     def test_the_environment_beats_the_remembered_theme(self) -> None:
         with mock.patch.dict(os.environ, {themes.ENV_VAR: "latte"}):
-            self.assertEqual(themes.choose_theme(themes.VOID_NAME), themes.LIGHT_NAME)
+            self.assertEqual(themes.choose_theme(themes.DARK_NAME), themes.LIGHT_NAME)
 
     def test_register_themes_activates_the_remembered_choice(self) -> None:
         app = FakeApp()
@@ -79,8 +79,8 @@ class ThemeChoiceTest(unittest.TestCase):
     def test_the_environment_still_wins_at_registration(self) -> None:
         with mock.patch.dict(os.environ, {themes.ENV_VAR: "void"}):
             app = FakeApp()
-            self.assertEqual(themes.register_themes(app, themes.LIGHT_NAME), themes.VOID_NAME)
-        self.assertEqual(app.theme, themes.VOID_NAME)
+            self.assertEqual(themes.register_themes(app, themes.LIGHT_NAME), themes.DARK_NAME)
+        self.assertEqual(app.theme, themes.DARK_NAME)
 
     def test_remembering_writes_canonical_names_and_ignores_the_environment(self) -> None:
         with mock.patch.dict(os.environ, {themes.ENV_VAR: "void"}):
@@ -90,8 +90,8 @@ class ThemeChoiceTest(unittest.TestCase):
         self.assertEqual(themes.remembered_theme(self.home), themes.LIGHT_NAME)
 
     def test_a_saved_theme_survives_a_state_round_trip(self) -> None:
-        save_state(SetupState(theme=themes.VOID_NAME), self.home)
-        self.assertEqual(themes.remembered_theme(self.home), themes.VOID_NAME)
+        save_state(SetupState(theme=themes.DARK_NAME), self.home)
+        self.assertEqual(themes.remembered_theme(self.home), themes.DARK_NAME)
 
     def test_an_old_state_file_without_a_theme_defaults_safely(self) -> None:
         path = Path(self.home) / ".lazyplan/setup.json"
@@ -132,8 +132,8 @@ class ThemeCycleTest(unittest.IsolatedAsyncioTestCase):
         async with app.run_test(size=(110, 40)) as pilot:
             await pilot.press("t")
             await pilot.pause()
-        self.assertEqual(app.theme, themes.VOID_NAME)
-        self.assertEqual(load_state(self.home).theme, themes.VOID_NAME)
+        self.assertEqual(app.theme, themes.LIGHT_NAME)
+        self.assertEqual(load_state(self.home).theme, themes.LIGHT_NAME)
 
     async def test_the_saved_theme_opens_the_next_launch(self) -> None:
         save_state(SetupState(theme=themes.LIGHT_NAME), self.home)
@@ -144,7 +144,7 @@ class ThemeCycleTest(unittest.IsolatedAsyncioTestCase):
         save_state(SetupState(theme=themes.LIGHT_NAME), self.home)
         with mock.patch.dict(os.environ, {themes.ENV_VAR: "void"}):
             app = create_app(self.db)
-        self.assertEqual(app.theme, themes.VOID_NAME)
+        self.assertEqual(app.theme, themes.DARK_NAME)
 
 
 if __name__ == "__main__":

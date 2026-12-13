@@ -85,5 +85,46 @@ class TestSceneRegistry(unittest.TestCase):
         self.assertEqual(os.path.basename("og-lpui-and-agent.png"), "og-lpui-and-agent.png")
 
 
+class TestLogoMark(unittest.TestCase):
+    """The shipped mark is the chosen condensed monogram (candidate 03)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.logo = (ROOT / "site" / "public" / "logo.svg").read_text(encoding="utf-8")
+
+    def test_logo_is_a_valid_squared_monogram(self):
+        import xml.etree.ElementTree as ET
+
+        root = ET.fromstring(self.logo)
+        self.assertEqual(root.attrib["viewBox"], "0 0 240 240")
+        self.assertIn(">lp<", self.logo)
+        self.assertIn("#2735ff", self.logo)
+        self.assertIn("#f4f4f1", self.logo)
+        self.assertIn("Archivo Narrow", self.logo)
+
+    def test_logo_has_no_rounded_tile_dots_or_gradient(self):
+        self.assertNotIn("rx=", self.logo)
+        self.assertNotIn("<circle", self.logo)
+        self.assertNotIn("gradient", self.logo)
+        self.assertNotIn("f59e0b", self.logo.lower())
+        self.assertNotIn("ff5f57", self.logo.lower())
+
+    def test_wordmark_dot_is_cobalt_not_brand_gold(self):
+        for name in ("header", "footer"):
+            path = (
+                ROOT
+                / "site"
+                / "src"
+                / "components"
+                / "site"
+                / f"{name}.tsx"
+            )
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(component=name):
+                self.assertIn("./logo.svg", text)
+                self.assertIn("text-[#2735ff]", text)
+                self.assertNotIn("text-brand-gold", text)
+
+
 if __name__ == "__main__":
     unittest.main()

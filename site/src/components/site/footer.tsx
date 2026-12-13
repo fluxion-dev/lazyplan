@@ -40,7 +40,7 @@ export function Footer() {
           <div>
             <a
               href="#top"
-              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground no-underline"
+              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground uppercase no-underline"
             >
               <img
                 src="./logo.svg"
@@ -50,8 +50,13 @@ export function Footer() {
                 className="size-8"
                 aria-hidden="true"
               />
-              <span>
-                lazyplan<span className="text-brand-gold">.</span>
+              <span
+                style={{
+                  fontFamily:
+                    "'Archivo Narrow','Arial Narrow','Liberation Sans Narrow',sans-serif",
+                }}
+              >
+                lazyplan<span className="text-[#2735ff]">.</span>
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm text-pretty text-muted-foreground">

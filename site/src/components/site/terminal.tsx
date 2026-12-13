@@ -23,9 +23,9 @@ export function Terminal({
         aria-hidden="true"
         className="flex items-center gap-1.5 border-b border-border/70 bg-card/60 px-3 py-2"
       >
-        <span className="size-2 rounded-full bg-[#ff5f57]" />
-        <span className="size-2 rounded-full bg-[#febc2e]" />
-        <span className="size-2 rounded-full bg-[#28c840]" />
+        <span className="size-2 bg-[#2735ff]" />
+        <span className="size-2 bg-[#484858]" />
+        <span className="size-2 bg-[#2b2b3d]" />
         <span className="ml-2 font-mono text-[0.68rem] tracking-wide text-muted-foreground">
           {title}
         </span>

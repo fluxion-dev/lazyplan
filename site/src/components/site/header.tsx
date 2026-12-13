@@ -26,7 +26,7 @@ export function Header() {
       >
         <a
           href="#top"
-          className="mr-auto inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground no-underline"
+          className="mr-auto inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground uppercase no-underline"
         >
           <img
             src="./logo.svg"
@@ -36,8 +36,13 @@ export function Header() {
             className="size-8"
             aria-hidden="true"
           />
-          <span>
-            lazyplan<span className="text-brand-gold">.</span>
+          <span
+            style={{
+              fontFamily:
+                "'Archivo Narrow','Arial Narrow','Liberation Sans Narrow',sans-serif",
+            }}
+          >
+            lazyplan<span className="text-[#2735ff]">.</span>
           </span>
         </a>
 

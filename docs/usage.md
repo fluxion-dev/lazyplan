@@ -316,13 +316,16 @@ detection. The terminal wizard uses the same defaults, so `lpui setup
 
 `LAZYPLAN_NO_SETUP=1` skips first-run setup and upgrade review. `NO_COLOR`,
 `LAZYPLAN_NO_COLOR`, `CLICOLOR=0`, and `TERM=dumb` keep the wizard plain.
-`LAZYPLAN_THEME` selects a TUI palette: `dark` or `mocha` (the default),
-`void` for an OLED-black variant, and `light` or `latte` for the light theme.
-Unset or any other value uses the remembered choice from setup, then mocha.
-Press `t` in the TUI to cycle the three palettes without restarting; the cycle
-remembers the choice, and `LAZYPLAN_THEME` still wins at the next launch.
+`LAZYPLAN_THEME` selects a TUI palette: `ultramarine` (the dark default,
+poster black with cobalt `#2735ff`) or `ultramarine-light` (on paper). Unset
+or any other value uses the remembered choice from setup, then `ultramarine`.
+Old theme names still
+resolve to one of the pair. Press `t` in the TUI to cycle the two palettes
+without restarting; the cycle remembers the choice, and `LAZYPLAN_THEME` still
+wins at the next launch.
 `LAZYPLAN_ICONS` selects the glyph set: `classic` (the default), `orbit`,
-`blocks`, `marks`, or `ascii` for terminals without Unicode glyphs.
+`blocks`, or `marks` — hard-edged, single-cell palettes — or `ascii` for
+terminals without Unicode glyphs.
 Unset or any other value uses the remembered choice from setup, then `classic`.
 Press `i` in the TUI to cycle the five icon palettes; the cycle remembers the
 choice, and `LAZYPLAN_ICONS` still wins at the next launch.
@@ -338,8 +341,8 @@ choice, and `LAZYPLAN_ICONS` still wins at the next launch.
 | `LAZYPLAN_NO_SKILLS` | Install no agent skill. |
 | `LAZYPLAN_HOOKS` | Override the installed hook mode at runtime: `strict`, `advisory`, or `off`. |
 | `LAZYPLAN_NO_HOOKS` | Silence installed hooks at runtime; does not remove them. |
-| `LAZYPLAN_THEME` | TUI palette: mocha (`dark`), void (`oled`), or latte (`light`). |
-| `LAZYPLAN_ICONS` | Icon palette: `classic`, `orbit`, `blocks`, `marks`, or `ascii`. |
+| `LAZYPLAN_THEME` | TUI palette: `ultramarine` (dark, default) or `ultramarine-light`. |
+| `LAZYPLAN_ICONS` | Icon palette: `classic`, `orbit`, `blocks`, or `marks` (hard-edged, single-cell), or `ascii`. |
 | `LAZYPLAN_NO_COLOR` | Disable setup wizard color. |
 | `NO_COLOR`, `CLICOLOR=0`, `TERM=dumb` | Plain setup output. |
 | `USER`, `USERNAME` | Used for `--actor` when you do not give one (`USERNAME` on Windows). |
@@ -383,13 +386,11 @@ tab-separated rows; `--json` wins when both are present.
 ## The screen
 
 Every plan-queue and plan-review row ends with one status mark in a fixed
-two-cell rail: 📝 todo, 🔨 doing, 🔍 review, 🚧 blocked, ✅ done. The id and
-title lead, and plans and milestones put their `done/total` count just before
-the rail. A completed plan in the `plan review` panel reads 🔍 review; a
-completed task reads ✅ done. The agents card and hub status rows keep the same
-marks at the left. On a terminal narrower than 80 columns, or one marked
-ASCII-only with `TERM=dumb`, the rail uses the single-cell glyphs ○ todo, ◐
-doing, ? review, ! blocked, and ● done instead. Completed plans stay dimmed.
+one-cell rail, at every width: ○ todo, ◐ doing, ? review, ! blocked, ● done.
+The id and title lead, and plans and milestones put their `done/total` count
+just before the rail. A completed plan in the `plan review` panel reads ?
+review; a completed task reads ● done. The agents card and hub status rows
+keep the same marks at the left. Completed plans stay dimmed.
 Plans start collapsed; `right` or `z` reveals milestones, and tasks appear when
 you open their milestone.
 
@@ -487,7 +488,7 @@ before it.
 | `L` | notification log: unread warnings and errors |
 | `U` | update screen: version badge and download |
 | `W` | release notes for the installed version |
-| `t` | cycle theme: mocha, void, latte |
+| `t` | cycle theme: ultramarine, ultramarine-light |
 | `i` | cycle icons: classic, orbit, blocks, marks, ASCII |
 | `T` | show or hide the timeline card |
 | `q` | quit, from any screen |

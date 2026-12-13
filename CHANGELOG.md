@@ -3,6 +3,32 @@
 Notable user-facing changes to lazyplan (`lpui`). Releases before 0.26.0 are
 documented on the [GitHub releases page](https://github.com/fluxion-dev/lazyplan/releases).
 
+## Unreleased
+
+### Changed
+
+- **Ultramarine replaces the old themes.** `ultramarine` (dark, poster black
+  with cobalt `#2735ff`) is the default and `ultramarine-light` (paper) is the
+  light theme; `t` cycles the two. Every old theme name — `dark`, `mocha`,
+  `void`, `oled`, `black`, `latte`, `light`, and the `lazyplan_*` forms — still
+  resolves to one of the pair, so saved settings and `LAZYPLAN_THEME` keep
+  working.
+- **Status marks are glyph-only.** Tree, preview, and git rows draw one
+  single-cell mark (`○`, `◐`, `?`, `!`, `●`) at every width in a fixed
+  one-cell rail. Plain CLI rows keep `○/◐/●` and `P/M/T`; only the ANSI
+  colour in terminal output and the help text move to cobalt.
+- **Icon palettes are hard-edged and single-cell.** `classic`, `orbit`,
+  `blocks`, and `marks` are reworked to hard-edged geometry; `ascii` is
+  unchanged.
+- **The site draws from the same tokens.** Poster-black and paper surfaces,
+  cobalt `#2735ff`, hairline rules, Archivo Narrow display type with Plus
+  Jakarta Sans body copy and JetBrains Mono facts, and an OS-first dark/light
+  switch persisted in the browser. Copy is rewritten in short declarative
+  lines.
+- **Captures are regenerated.** Site screenshots, the UX review board, and
+  the social card are regenerated from the Ultramarine TUI; the retired
+  theme scenes are gone.
+
 ## v0.52.6 — 2026-12-09
 
 ### Changed

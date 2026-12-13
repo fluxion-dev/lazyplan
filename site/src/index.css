@@ -153,7 +153,7 @@
   --sidebar-border: var(--lp-border);
   --sidebar-ring: var(--lp-focus);
 
-  --radius: 0.75rem;
+  --radius: 0;
 }
 
 .dark {
@@ -211,7 +211,7 @@
   --sidebar-border: var(--lp-border);
   --sidebar-ring: var(--lp-focus);
 
-  --radius: 0.75rem;
+  --radius: 0;
 }
 
 @layer base {
@@ -231,7 +231,7 @@
   :where(a, summary):not([data-slot="button"]):focus-visible {
     outline: 2px solid var(--lp-border-focus);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {

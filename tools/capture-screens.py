@@ -251,7 +251,7 @@ DRAFT_DOCUMENT = {
         {
             "key": "review",
             "title": "Review the draft",
-            "desc": "As a reviewer, I want to leave anchored feedback, so that the plan improves before it ships.\n\nInputs: one submitted draft.\n\nCommit slices: the screen, the notes, and promotion.",
+            "desc": "As a reviewer, I want to leave anchored feedback, so that the plan improves before it ships.\n\nOutcome: feedback lands on the draft before promotion.\n\nScope: draft blocks, anchored notes, and promotion.\n\nInputs: one submitted draft.\n\nSlices: the screen, the notes, and promotion.",
             "criteria": [
                 "Given a submitted draft, when a quote is selected, then the note anchors to that block."
             ],
@@ -261,7 +261,7 @@ DRAFT_DOCUMENT = {
                 {
                     "key": "annotate",
                     "title": "Annotate a block",
-                    "desc": "Approach: select the block or quote and leave one comment, question, or change.\n\nInputs: the draft review screen.\n\nCommit slice: the annotation slice.\n\nVerify: the note lands on the chosen block.",
+                    "desc": "Approach: select the block or quote and leave one comment, question, or change.\n\nTouch: src/lazyplan/presentation/tui/screens/draft.py\n\nInputs: the draft review screen.\n\nCommit: the annotation slice.\n\nVerify: the note lands on the chosen block.\n\nGuardrails: promotion waits while notes are open.",
                     "criteria": ["A note names its block and quote."],
                     "role": "implementer",
                 }
@@ -379,9 +379,9 @@ def cli_transcript(store: Store, *args: str) -> Text:
     """A command line plus its real output, styled like the other transcripts."""
     command = "lpui " + " ".join(args)
     body = Text()
-    body.append(f"$ {command}\n", style="bold #22d3ee")
+    body.append(f"$ {command}\n", style="bold #8f99ff")
     for line in cli_text(store, *args).splitlines():
-        body.append(line + "\n", style="#e4e4e7")
+        body.append(line + "\n", style="#c3cbdf")
     return body
 
 
@@ -582,7 +582,7 @@ class TranscriptApp(App[None]):
     """A dark terminal-like screen for deterministic command transcripts."""
 
     CSS = """
-    Screen { background: #09090b; color: #e4e4e7; }
+    Screen { background: #050507; color: #c3cbdf; }
     #term { padding: 1 2; }
     """
 
@@ -712,12 +712,12 @@ async def capture_export(store: Store, target: Path) -> None:
             app.save_screenshot(str(target))
 
 
-async def capture_theme_void(store: Store, target: Path) -> None:
-    await _capture_task_shell(store, target, "void")
+async def capture_theme_ultramarine(store: Store, target: Path) -> None:
+    await _capture_task_shell(store, target, "ultramarine")
 
 
-async def capture_theme_latte(store: Store, target: Path) -> None:
-    await _capture_task_shell(store, target, "latte")
+async def capture_theme_ultramarine_light(store: Store, target: Path) -> None:
+    await _capture_task_shell(store, target, "ultramarine-light")
 
 
 async def capture_timeline(store: Store, target: Path) -> None:
@@ -889,117 +889,117 @@ async def capture_icons_orbit(store: Store, target: Path) -> None:
 
 def _dispatch_text() -> Text:
     return transcript(
-        ("$ lpui dispatch --plan 7", "bold #22d3ee"),
-        ("P7 Sign-in · parallel · max 2", "#fafafa"),
-        ("now      wave 1 · capacity 1/2 active, 1 available", "#e4e4e7"),
-        ("lanes:", "#e4e4e7"),
-        ("  M1 Read path [active] w1 implementer", "#e4e4e7"),
-        ("    T2 Exchange the magic link (implementer)", "#a1a1aa"),
-        ("    registered: /home/ada/web--plan-7-sign-in--m1-read-path", "#71717a"),
-        ("  M2 Write path [ready] w1 docs", "#e4e4e7"),
-        ("    T3 Document the sign-in flow (docs)", "#a1a1aa"),
-        ("    registered: /home/ada/web--plan-7-sign-in--m2-write-path", "#71717a"),
-        ("  M3 Integration [waiting] w2 integrator", "#e4e4e7"),
-        ("    T4 Merge the lanes (integrator)", "#a1a1aa"),
-        ("    blocked: wave 2 waits for wave 1", "#fbbf24"),
-        ("dispatchable:", "#e4e4e7"),
-        ("  M2 T3 Document the sign-in flow (docs)", "#4ade80"),
+        ("$ lpui dispatch --plan 7", "bold #8f99ff"),
+        ("P7 Sign-in · parallel · max 2", "#f4f4f1"),
+        ("now      wave 1 · capacity 1/2 active, 1 available", "#c3cbdf"),
+        ("lanes:", "#c3cbdf"),
+        ("  M1 Read path [active] w1 implementer", "#c3cbdf"),
+        ("    T2 Exchange the magic link (implementer)", "#7f7f8f"),
+        ("    registered: /home/ada/web--plan-7-sign-in--m1-read-path", "#484858"),
+        ("  M2 Write path [ready] w1 docs", "#c3cbdf"),
+        ("    T3 Document the sign-in flow (docs)", "#7f7f8f"),
+        ("    registered: /home/ada/web--plan-7-sign-in--m2-write-path", "#484858"),
+        ("  M3 Integration [waiting] w2 integrator", "#c3cbdf"),
+        ("    T4 Merge the lanes (integrator)", "#7f7f8f"),
+        ("    blocked: wave 2 waits for wave 1", "#e0b25a"),
+        ("dispatchable:", "#c3cbdf"),
+        ("  M2 T3 Document the sign-in flow (docs)", "#9fd8b4"),
         (
             "    lpui claim --id 3 --worktree /home/ada/web--plan-7-sign-in--m2-write-path",
-            "#a1a1aa",
+            "#7f7f8f",
         ),
-        ("actions:", "#e4e4e7"),
-        ("  lpui plan worktree add --id 7 --milestone 3 --repo /home/ada/web", "#a1a1aa"),
-        ("  lpui claim --id 3 --worktree /home/ada/web--plan-7-sign-in--m2-write-path", "#a1a1aa"),
+        ("actions:", "#c3cbdf"),
+        ("  lpui plan worktree add --id 7 --milestone 3 --repo /home/ada/web", "#7f7f8f"),
+        ("  lpui claim --id 3 --worktree /home/ada/web--plan-7-sign-in--m2-write-path", "#7f7f8f"),
     )
 
 
 def _worktrees_text() -> Text:
     return transcript(
-        ("$ lpui plan worktree list --id 7", "bold #22d3ee"),
-        ("plan 7: Sign-in", "#fafafa"),
+        ("$ lpui plan worktree list --id 7", "bold #8f99ff"),
+        ("plan 7: Sign-in", "#f4f4f1"),
         (
             "  M1 /home/ada/web -> /home/ada/web--plan-7-sign-in--m1-read-path"
             " [plan/7-sign-in--m1-read-path]",
-            "#e4e4e7",
+            "#c3cbdf",
         ),
         (
             "  M2 /home/ada/web -> /home/ada/web--plan-7-sign-in--m2-write-path"
             " [plan/7-sign-in--m2-write-path]",
-            "#e4e4e7",
+            "#c3cbdf",
         ),
         ("", ""),
-        ("$ lpui plan worktree print --id 7 --milestone 3", "bold #22d3ee"),
-        ("plan 7: Sign-in", "#fafafa"),
-        ("repo /home/ada/web", "#e4e4e7"),
+        ("$ lpui plan worktree print --id 7 --milestone 3", "bold #8f99ff"),
+        ("plan 7: Sign-in", "#f4f4f1"),
+        ("repo /home/ada/web", "#c3cbdf"),
         (
             "  git -C /home/ada/web worktree add -b plan/7-sign-in--m3-integration"
             " /home/ada/web--plan-7-sign-in--m3-integration HEAD",
-            "#4ade80",
+            "#9fd8b4",
         ),
         ("", ""),
-        ("$ lpui plan worktree add --id 7 --milestone 3 --repo /home/ada/web", "bold #22d3ee"),
-        ("registered plan 7 worktree /home/ada/web--plan-7-sign-in--m3-integration", "#4ade80"),
-        ("on plan/7-sign-in--m3-integration", "#4ade80"),
+        ("$ lpui plan worktree add --id 7 --milestone 3 --repo /home/ada/web", "bold #8f99ff"),
+        ("registered plan 7 worktree /home/ada/web--plan-7-sign-in--m3-integration", "#9fd8b4"),
+        ("on plan/7-sign-in--m3-integration", "#9fd8b4"),
     )
 
 
 def _flow_health_text() -> Text:
     return transcript(
-        ("$ lpui stats --since 30.days", "bold #22d3ee"),
-        ("wip        2 doing", "#e4e4e7"),
-        ("cycle      median 95 min", "#e4e4e7"),
-        ("throughput 4 done in window", "#e4e4e7"),
-        ("aging      median 210 min · max 480 min", "#e4e4e7"),
-        ("stale      1 todo past threshold", "#e4e4e7"),
-        ("reopened   1", "#e4e4e7"),
-        ("claims     1 active", "#e4e4e7"),
-        ("blocked    1", "#e4e4e7"),
+        ("$ lpui stats --since 30.days", "bold #8f99ff"),
+        ("wip        2 doing", "#c3cbdf"),
+        ("cycle      median 95 min", "#c3cbdf"),
+        ("throughput 4 done in window", "#c3cbdf"),
+        ("aging      median 210 min · max 480 min", "#c3cbdf"),
+        ("stale      1 todo past threshold", "#c3cbdf"),
+        ("reopened   1", "#c3cbdf"),
+        ("claims     1 active", "#c3cbdf"),
+        ("blocked    1", "#c3cbdf"),
         ("", ""),
-        ("$ lpui --porcelain stats --since 7.days", "bold #22d3ee"),
-        ("metric\twip\t-\t2\t-\t-", "#a1a1aa"),
-        ("metric\tcycle_median_minutes\t-\t95.0\t-\t-", "#a1a1aa"),
-        ("metric\tthroughput\t-\t4\t-\t-", "#a1a1aa"),
-        ("metric\tstale_todos\t-\t1\t-\t-", "#a1a1aa"),
+        ("$ lpui --porcelain stats --since 7.days", "bold #8f99ff"),
+        ("metric\twip\t-\t2\t-\t-", "#7f7f8f"),
+        ("metric\tcycle_median_minutes\t-\t95.0\t-\t-", "#7f7f8f"),
+        ("metric\tthroughput\t-\t4\t-\t-", "#7f7f8f"),
+        ("metric\tstale_todos\t-\t1\t-\t-", "#7f7f8f"),
         ("", ""),
-        ("Attention: expired claims · blocked · aging doing · done gaps · red checks", "#4ade80"),
+        ("Attention: expired claims · blocked · aging doing · done gaps · red checks", "#9fd8b4"),
     )
 
 
 def _trace_text() -> Text:
     return transcript(
-        ("$ lpui trace --plan 1", "bold #22d3ee"),
-        ("P1 Ship the source trail (doing)", "#fafafa"),
-        ("criterion #7 [open] Works offline (plan #1)", "#e4e4e7"),
-        ("  T3 Render unified diffs (M1)", "#e4e4e7"),
-        ("    1a2b3c4d5e6f Render diffs", "#a1a1aa"),
-        ("    PR #42 merged Render diffs in place", "#a1a1aa"),
-        ("criterion #8 [open] Covers the retry path (plan #1)", "#e4e4e7"),
-        ("  (no proving task)", "#f87171"),
+        ("$ lpui trace --plan 1", "bold #8f99ff"),
+        ("P1 Ship the source trail (doing)", "#f4f4f1"),
+        ("criterion #7 [open] Works offline (plan #1)", "#c3cbdf"),
+        ("  T3 Render unified diffs (M1)", "#c3cbdf"),
+        ("    1a2b3c4d5e6f Render diffs", "#7f7f8f"),
+        ("    PR #42 merged Render diffs in place", "#7f7f8f"),
+        ("criterion #8 [open] Covers the retry path (plan #1)", "#c3cbdf"),
+        ("  (no proving task)", "#ee8d9b"),
         ("", ""),
-        ("$ lpui lint --plan 1 --strict", "bold #22d3ee"),
-        ("error uncovered-criterion criterion #8: criterion has no proving task", "#f87171"),
-        ("error weak-task task #6: task description has no verification token", "#fbbf24"),
-        ("exit 2", "#71717a"),
+        ("$ lpui lint --plan 1 --strict", "bold #8f99ff"),
+        ("error uncovered-criterion criterion #8: criterion has no proving task", "#ee8d9b"),
+        ("error weak-task task #6: task description has no verification token", "#e0b25a"),
+        ("exit 2", "#484858"),
     )
 
 
 def _mcp_text() -> Text:
     return transcript(
-        ("$ lpui --actor helper mcp", "bold #22d3ee"),
-        ('{"jsonrpc":"2.0","id":1,"method":"initialize"}', "#a1a1aa"),
-        ('{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05",', "#e4e4e7"),
-        ('  "capabilities":{"tools":{},"resources":{}},', "#e4e4e7"),
-        ('  "serverInfo":{"name":"lazyplan","version":"0"}}}', "#e4e4e7"),
-        ('{"jsonrpc":"2.0","id":2,"method":"tools/list"}', "#a1a1aa"),
-        ('{"jsonrpc":"2.0","id":2,"result":{"tools":[', "#e4e4e7"),
-        ('  {"name":"brief","annotations":{"readOnlyHint":true}},', "#e4e4e7"),
-        ('  {"name":"trace","annotations":{"readOnlyHint":true}},', "#e4e4e7"),
-        ('  {"name":"claim_task","annotations":{"readOnlyHint":false}}]}}', "#e4e4e7"),
-        ('{"jsonrpc":"2.0","id":3,"method":"tools/call",', "#a1a1aa"),
-        ('  "params":{"name":"brief","arguments":{"plan":1}}}', "#a1a1aa"),
-        ('{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text",', "#e4e4e7"),
-        ('  "text":"{\\"active\\": 1, \\"doing\\": 2, \\"next\\": 3}"}]}}', "#4ade80"),
+        ("$ lpui --actor helper mcp", "bold #8f99ff"),
+        ('{"jsonrpc":"2.0","id":1,"method":"initialize"}', "#7f7f8f"),
+        ('{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05",', "#c3cbdf"),
+        ('  "capabilities":{"tools":{},"resources":{}},', "#c3cbdf"),
+        ('  "serverInfo":{"name":"lazyplan","version":"0"}}}', "#c3cbdf"),
+        ('{"jsonrpc":"2.0","id":2,"method":"tools/list"}', "#7f7f8f"),
+        ('{"jsonrpc":"2.0","id":2,"result":{"tools":[', "#c3cbdf"),
+        ('  {"name":"brief","annotations":{"readOnlyHint":true}},', "#c3cbdf"),
+        ('  {"name":"trace","annotations":{"readOnlyHint":true}},', "#c3cbdf"),
+        ('  {"name":"claim_task","annotations":{"readOnlyHint":false}}]}}', "#c3cbdf"),
+        ('{"jsonrpc":"2.0","id":3,"method":"tools/call",', "#7f7f8f"),
+        ('  "params":{"name":"brief","arguments":{"plan":1}}}', "#7f7f8f"),
+        ('{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text",', "#c3cbdf"),
+        ('  "text":"{\\"active\\": 1, \\"doing\\": 2, \\"next\\": 3}"}]}}', "#9fd8b4"),
     )
 
 
@@ -1007,52 +1007,52 @@ def _share_sync_text() -> Text:
     return transcript(
         (
             '$ lpui comment add --kind task --id 3 --text "Please cover @bob\'s case"',
-            "bold #22d3ee",
+            "bold #8f99ff",
         ),
-        ("comment #7 open Please cover @bob's case", "#e4e4e7"),
+        ("comment #7 open Please cover @bob's case", "#c3cbdf"),
         ("", ""),
-        ("$ lpui share --plan 1 --format html --out /tmp/plan.html", "bold #22d3ee"),
-        ("shared P1 as html: /tmp/plan.html", "#4ade80"),
+        ("$ lpui share --plan 1 --format html --out /tmp/plan.html", "bold #8f99ff"),
+        ("shared P1 as html: /tmp/plan.html", "#9fd8b4"),
         ("", ""),
-        ("$ lpui sync --file backup.json --dry-run", "bold #22d3ee"),
-        ("dry-run: 1 added · 1 skipped · 1 conflict", "#e4e4e7"),
-        ("  conflict API v2 (8f3c...): name, status", "#f87171"),
-        ("  conflict reported without writing", "#71717a"),
+        ("$ lpui sync --file backup.json --dry-run", "bold #8f99ff"),
+        ("dry-run: 1 added · 1 skipped · 1 conflict", "#c3cbdf"),
+        ("  conflict API v2 (8f3c...): name, status", "#ee8d9b"),
+        ("  conflict reported without writing", "#484858"),
     )
 
 
 def _gates_text() -> Text:
     return transcript(
-        ("$ lpui task finish --id 3 --require-checks", "bold #22d3ee"),
-        ("error: completion gate: checks are fail", "#f87171"),
-        ("exit 2 · task left doing · no commits linked", "#71717a"),
+        ("$ lpui task finish --id 3 --require-checks", "bold #8f99ff"),
+        ("error: completion gate: checks are fail", "#ee8d9b"),
+        ("exit 2 · task left doing · no commits linked", "#484858"),
         ("", ""),
         (
             '$ lpui task finish --id 3 --require-checks --override "known flaky runner"',
-            "bold #22d3ee",
+            "bold #8f99ff",
         ),
-        ("linked 2 commit(s) on feat/release from 1a2b3c4d5e6f", "#e4e4e7"),
-        ("T3 done", "#4ade80"),
+        ("linked 2 commit(s) on feat/release from 1a2b3c4d5e6f", "#c3cbdf"),
+        ("T3 done", "#9fd8b4"),
         ("", ""),
-        ("note: Gate override by Ada: known flaky runner (prs=1, checks=fail)", "#fbbf24"),
-        ("gate: fail · 1 PRs", "#fbbf24"),
+        ("note: Gate override by Ada: known flaky runner (prs=1, checks=fail)", "#e0b25a"),
+        ("gate: fail · 1 PRs", "#e0b25a"),
     )
 
 
 def _imports_text() -> Text:
     return transcript(
-        ("$ lpui issue import --provider github --repo acme/web --dry-run", "bold #22d3ee"),
-        ("dry-run: 2 created · 0 updated", "#e4e4e7"),
-        ("  github 42 -> plan 0", "#a1a1aa"),
-        ("  github 43 -> plan 0", "#a1a1aa"),
+        ("$ lpui issue import --provider github --repo acme/web --dry-run", "bold #8f99ff"),
+        ("dry-run: 2 created · 0 updated", "#c3cbdf"),
+        ("  github 42 -> plan 0", "#7f7f8f"),
+        ("  github 43 -> plan 0", "#7f7f8f"),
         ("", ""),
-        ("$ lpui issue import --provider linear --file linear-export.json", "bold #22d3ee"),
-        ("2 created · 1 updated", "#e4e4e7"),
+        ("$ lpui issue import --provider linear --file linear-export.json", "bold #8f99ff"),
+        ("2 created · 1 updated", "#c3cbdf"),
         ("", ""),
-        ("$ lpui plan show --id 2", "bold #22d3ee"),
-        ("source: github #42 https://github.com/acme/web/issues/42", "#4ade80"),
-        ("source: linear #ENG-4 https://linear.app/acme/issue/ENG-4", "#4ade80"),
-        ("Re-import refreshes metadata only; no writeback.", "#71717a"),
+        ("$ lpui plan show --id 2", "bold #8f99ff"),
+        ("source: github #42 https://github.com/acme/web/issues/42", "#9fd8b4"),
+        ("source: linear #ENG-4 https://linear.app/acme/issue/ENG-4", "#9fd8b4"),
+        ("Re-import refreshes metadata only; no writeback.", "#484858"),
     )
 
 
@@ -1107,17 +1107,17 @@ SCENES: dict[str, Scene] = {
         capture_export,
         "lazyplan Markdown export picker showing a Downloads destination, folder tree, filename, and Export and Cancel actions.",
     ),
-    "lpui-theme-void": Scene(
+    "lpui-theme-ultramarine": Scene(
         SIZE,
         build_source_fixture,
-        capture_theme_void,
-        "lazyplan main shell in the OLED-black void theme, with the plan tree, sticky preview, and GIT pane.",
+        capture_theme_ultramarine,
+        "lazyplan main shell in the poster-black ultramarine theme, with the plan tree, sticky preview, and GIT pane.",
     ),
-    "lpui-theme-latte": Scene(
+    "lpui-theme-ultramarine-light": Scene(
         SIZE,
         build_source_fixture,
-        capture_theme_latte,
-        "lazyplan main shell in the light Latte theme, with the plan tree, sticky preview, and GIT pane.",
+        capture_theme_ultramarine_light,
+        "lazyplan main shell in the paper ultramarine-light theme, with the plan tree, sticky preview, and GIT pane.",
     ),
     "lpui-timeline": Scene(
         SIZE,
@@ -1398,13 +1398,13 @@ def _framed(path: Path, size: str) -> list[str]:
         "-resize",
         size,
         "-background",
-        "#0b0b12",
+        "#050507",
         "-gravity",
         "center",
         "-extent",
         size,
         "-bordercolor",
-        "#27272a",
+        "#2b2b3d",
         "-border",
         "2",
         ")",
@@ -1421,7 +1421,7 @@ def build_cinematic_hero(plan: Path, dispatch: Path, proof: Path, target: Path) 
             "magick",
             "-size",
             "2400x1200",
-            "gradient:#0b0b12-#050507",
+            "xc:#050507",
             *_framed(plan, "1440x812"),
             "-gravity",
             "northwest",
@@ -1441,7 +1441,7 @@ def build_cinematic_hero(plan: Path, dispatch: Path, proof: Path, target: Path) 
             "+1540+560",
             "-composite",
             "-fill",
-            "#f59e0b",
+            "#2735ff",
             "-draw",
             "rectangle 60,88 2340,90",
             "-strip",

@@ -29,8 +29,8 @@ EXPECTED = {
     "lpui-source-trail",
     "lpui-git-pane",
     "lpui-export",
-    "lpui-theme-void",
-    "lpui-theme-latte",
+    "lpui-theme-ultramarine",
+    "lpui-theme-ultramarine-light",
     "lpui-timeline",
     "lpui-coordination",
     "lpui-collaboration",
@@ -122,7 +122,9 @@ class TestLogoMark(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             with self.subTest(component=name):
                 self.assertIn("./logo.svg", text)
-                self.assertIn("text-[#2735ff]", text)
+                # The dot takes the primary token, which site/src/index.css
+                # maps to the cobalt accent (--lp-accent: #2735ff).
+                self.assertIn('className="text-primary"', text)
                 self.assertNotIn("text-brand-gold", text)
 
 

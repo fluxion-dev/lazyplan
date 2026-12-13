@@ -17,16 +17,16 @@ ACTION_SLOT = {
 }
 
 _DEFAULT_SYNTAX: dict[str, str] = {
-    "comment": "italic #6c7086",
-    "keyword": "bold #cba6f7",
-    "string": "#a6e3a1",
-    "number": "#fab387",
-    "function": "#89b4fa",
-    "class": "#f9e2af",
-    "builtin": "#f5c2e7",
-    "decorator": "#f5c2e7",
-    "operator": "#89dceb",
-    "punct": "#bac2de",
+    "comment": "italic #484858",
+    "keyword": "bold #8f99ff",
+    "string": "#9fd8b4",
+    "number": "#c9862f",
+    "function": "#f4f4f1",
+    "class": "#e0b25a",
+    "builtin": "#ee8d9b",
+    "decorator": "#ee8d9b",
+    "operator": "#7f7f8f",
+    "punct": "#7f7f8f",
     "text": "",
 }
 
@@ -35,20 +35,20 @@ _DEFAULT_SYNTAX: dict[str, str] = {
 class DiffPalette:
     """Colours and syntax styles for one theme."""
 
-    add: str = "#a6e3a1"
-    remove: str = "#f38ba8"
-    add_bg: str = "#1e3a2a"
-    remove_bg: str = "#3a1e2a"
-    hunk: str = "#89b4fa"
-    hunk_bg: str = "#1e2a3a"
-    change: str = "#f9e2af"
-    move: str = "#94e2d5"
-    file: str = "#b4befe"
-    file_bg: str = "#2a2a3e"
-    gutter: str = "#6c7086"
-    context: str = "#a6adc8"
-    emphasis_add: str = "bold #a6e3a1 on #2f5f3f"
-    emphasis_remove: str = "bold #f38ba8 on #5f2f3f"
+    add: str = "#9fd8b4"
+    remove: str = "#ee8d9b"
+    add_bg: str = "#212b26"
+    remove_bg: str = "#2f1d22"
+    hunk: str = "#8f99ff"
+    hunk_bg: str = "#0c0f39"
+    change: str = "#e0b25a"
+    move: str = "#f4f4f1"
+    file: str = "#2735ff"
+    file_bg: str = "#101019"
+    gutter: str = "#484858"
+    context: str = "#7f7f8f"
+    emphasis_add: str = "bold #9fd8b4 on #4a6455"
+    emphasis_remove: str = "bold #ee8d9b on #6e424a"
     syntax: Mapping[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -69,11 +69,11 @@ class DiffPalette:
             context=theme.get("lp-text-muted", cls.context),
             emphasis_add=(
                 f"bold {theme.get('lp-diff-add', cls.add)} "
-                f"on {theme.get('lp-diff-emphasis-add', '#2f5f3f')}"
+                f"on {theme.get('lp-diff-emphasis-add', '#4a6455')}"
             ),
             emphasis_remove=(
                 f"bold {theme.get('lp-diff-remove', cls.remove)} "
-                f"on {theme.get('lp-diff-emphasis-remove', '#5f2f3f')}"
+                f"on {theme.get('lp-diff-emphasis-remove', '#6e424a')}"
             ),
             syntax={
                 kind: theme.get(f"lp-syntax-{kind}", default)

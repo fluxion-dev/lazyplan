@@ -79,7 +79,7 @@ class TestSetupWizard(unittest.TestCase):
         )
         self.assertEqual(code, 0, text)
         self.assertIn("lazyplan setup", text)
-        self.assertIn("\x1b[36m", text)
+        self.assertIn("\x1b[94m", text)
         self.assertIn("plugins", text)
         self.assertIn("lazyplan.js", text)
         self.assertTrue((self.home / ".lazyplan/lazyplan.db").is_file())

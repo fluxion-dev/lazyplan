@@ -45,8 +45,8 @@ class TestDesignSystem(unittest.TestCase):
         self.assertEqual(design.status_word("doing"), "◐")
         self.assertEqual(design.status_word("done"), "●")
         self.assertEqual(design.status_word("todo", "ansi"), "\x1b[90m○\x1b[0m")
-        self.assertEqual(design.status_word("doing", "ansi"), "\x1b[33m◐\x1b[0m")
-        self.assertEqual(design.status_word("done", "ansi"), "\x1b[32m●\x1b[0m")
+        self.assertEqual(design.status_word("doing", "ansi"), "\x1b[94m◐\x1b[0m")
+        self.assertEqual(design.status_word("done", "ansi"), "\x1b[34m●\x1b[0m")
         self.assertEqual(design.status_word("todo", "rich"), "[dim]○[/]")
         self.assertEqual(design.status_word("doing", "rich"), "[yellow]◐[/]")
         self.assertEqual(design.status_word("done", "rich"), "[green]●[/]")
@@ -61,6 +61,21 @@ class TestDesignSystem(unittest.TestCase):
         t = Task(id=3, milestone_id=2, title="T")
         self.assertTrue(design.task_label(t, dot="ansi").startswith("\x1b[90m○\x1b[0m T3"))
         self.assertNotIn("\x1b[", design.plan_label(p))
+
+    def test_ansi_palette_uses_cobalt_family(self):
+        # Ultramarine T13: accent headings are bright blue (94); the legacy
+        # cyan/green/yellow/red/white codes are gone from the setup/CLI map.
+        self.assertEqual(design.ANSI["reset"], "\x1b[0m")
+        self.assertEqual(design.ANSI["bold"], "\x1b[1m")
+        self.assertEqual(design.ANSI["dim"], "\x1b[2m")
+        self.assertEqual(design.ANSI["cyan"], "\x1b[94m")
+        for legacy in ("\x1b[36m", "\x1b[32m", "\x1b[33m", "\x1b[31m", "\x1b[97m"):
+            self.assertNotIn(legacy, design.ANSI.values())
+        self.assertEqual(design.STATUS_ANSI, {"todo": "90", "doing": "94", "done": "34"})
+
+    def test_help_names_ultramarine_themes(self):
+        self.assertIn("cycle ultramarine / ultramarine-light", help_mod.HELP_TEXT)
+        self.assertNotIn("cycle mocha / void / latte", help_mod.HELP_TEXT)
 
     def test_rich_rows_end_with_one_glyph_per_state(self):
         s = Milestone(id=2, plan_id=1, title="S")

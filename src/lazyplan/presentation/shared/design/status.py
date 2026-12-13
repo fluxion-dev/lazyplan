@@ -51,7 +51,10 @@ STATUS_LABEL = {state: mark.label for state, mark in STATUS_MARKS.items()}
 
 #: CLI labels keep the three lifecycle glyphs they have always used.
 STATUS_GLYPH = {state: STATUS_FALLBACK[state] for state in ("todo", "doing", "done")}
-STATUS_ANSI = {"todo": "90", "doing": "33", "done": "32"}
+#: CLI tty colours follow the Ultramarine status gradient: ink grey for
+#: todo, bright cobalt for doing, cobalt for done. The glyphs themselves
+#: are unchanged, so plain (pipe) rows stay byte-identical.
+STATUS_ANSI = {"todo": "90", "doing": "94", "done": "34"}
 STATUS_RICH = {"todo": "dim", "doing": "yellow", "done": "green"}
 
 

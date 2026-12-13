@@ -22,10 +22,27 @@
   src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Archivo Narrow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/archivo-narrow-latin-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo Narrow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./assets/fonts/archivo-narrow-latin-600.woff2") format("woff2");
+}
+
 @theme inline {
   --font-sans: "Plus Jakarta Sans", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
-  --font-heading: var(--font-sans);
+  --font-display: "Archivo Narrow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-display);
 
   --text-display: clamp(3.25rem, 6.5vw, 6rem);
   --text-headline: clamp(2rem, 4vw, 3.5rem);

@@ -12,8 +12,8 @@ type ScreenshotFigureProps = Readonly<{
 }>
 
 const GLOW = {
-  gold: "bg-brand-gold/10",
-  cyan: "bg-brand-cyan/10",
+  gold: "bg-primary/10",
+  cyan: "bg-chart-3/10",
 } as const
 
 const MARKER = {
@@ -40,7 +40,7 @@ export function ScreenshotFigure({
           )}
         />
       ) : null}
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card/70 p-1.5 shadow-cinema">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card/70 p-1.5">
         <picture>
           <source srcSet={`./screens/${screen.file}.webp`} type="image/webp" />
           <img

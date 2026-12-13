@@ -31,10 +31,6 @@ const GROUPS = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-card/40 px-6 py-16">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 cinema-grid opacity-30"
-      />
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
@@ -68,7 +64,7 @@ export function Footer() {
           </div>
           {GROUPS.map((group) => (
             <div key={group.title}>
-              <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-brand-cyan uppercase">
+              <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-accent-soft uppercase">
                 {group.title}
               </p>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">

@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Brand fonts: self-hosted variable woff2, latin subsets only, committed
    under site/src/assets/fonts/. Never a Google CDN runtime fetch. */
@@ -84,11 +84,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-cyan: var(--brand-cyan);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-green: var(--brand-green);
-
+  --color-accent-soft: var(--accent-soft);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -96,56 +92,124 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-
-  --shadow-cinema:
-    0 1px 0 rgb(255 255 255 / 0.06) inset,
-    0 30px 80px -32px rgb(0 0 0 / 0.85),
-    0 0 72px -24px rgb(245 158 11 / 0.20);
-  --shadow-glow:
-    0 0 0 1px rgb(245 158 11 / 0.14),
-    0 0 48px -8px rgb(245 158 11 / 0.30);
 }
 
-:root,
+/* Ultramarine tokens, shared with the TUI (theme/tokens.py): the lp-*
+   names carry the palette, the shadcn names alias them so ui components
+   keep their shape in both states. Cobalt is reserved for fills, focus,
+   and selection; accent-soft text carries labels on either ground. */
+:root {
+  color-scheme: light;
+
+  --lp-surface: #f4f4f1;
+  --lp-surface-alt: #ececea;
+  --lp-surface-raised: #e2e2de;
+  --lp-surface-overlay: #d8d8d2;
+  --lp-border: #b9b9b2;
+  --lp-border-muted: #d9d9d4;
+  --lp-border-focus: #2735ff;
+  --lp-text-muted: #6f6f78;
+  --lp-text-faint: #9a9aa2;
+  --lp-accent: #2735ff;
+  --lp-accent-muted: #505bfd;
+  --lp-focus: #2735ff;
+  --lp-status-todo: #9a9aa2;
+  --lp-status-doing: #141419;
+  --lp-status-done: #6f6f78;
+  --lp-status-blocked: #c21f30;
+
+  --background: var(--lp-surface);
+  --foreground: #141419;
+  --card: var(--lp-surface-raised);
+  --card-foreground: #141419;
+  --popover: var(--lp-surface-overlay);
+  --popover-foreground: #141419;
+  --primary: var(--lp-accent);
+  --primary-foreground: #f4f4f1;
+  --secondary: var(--lp-surface-alt);
+  --secondary-foreground: #141419;
+  --muted: var(--lp-surface-alt);
+  --muted-foreground: var(--lp-text-muted);
+  --accent: var(--lp-surface-overlay);
+  --accent-foreground: #141419;
+  --accent-soft: var(--lp-accent-muted);
+  --destructive: var(--lp-status-blocked);
+  --border: var(--lp-border);
+  --input: var(--lp-border);
+  --ring: var(--lp-focus);
+
+  --chart-1: #2735ff;
+  --chart-2: #505bfd;
+  --chart-3: #141419;
+  --chart-4: #6f6f78;
+  --chart-5: #9a9aa2;
+
+  --sidebar: var(--lp-surface-alt);
+  --sidebar-foreground: #141419;
+  --sidebar-primary: var(--lp-accent);
+  --sidebar-primary-foreground: #f4f4f1;
+  --sidebar-accent: var(--lp-surface-overlay);
+  --sidebar-accent-foreground: #141419;
+  --sidebar-border: var(--lp-border);
+  --sidebar-ring: var(--lp-focus);
+
+  --radius: 0.75rem;
+}
+
 .dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #131316;
-  --card-foreground: #fafafa;
-  --popover: #18181b;
-  --popover-foreground: #fafafa;
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --accent: #1f1f23;
-  --accent-foreground: #fafafa;
-  --destructive: #ef4444;
-  --border: #27272a;
-  --input: #3f3f46;
-  --ring: #06b6d4;
+  color-scheme: dark;
 
-  --brand-gold: #2735ff;
-  --brand-cyan: #06b6d4;
-  --brand-blue: #2563eb;
-  --brand-green: #10b981;
+  --lp-surface: #050507;
+  --lp-surface-alt: #0a0a10;
+  --lp-surface-raised: #101019;
+  --lp-surface-overlay: #1c1c28;
+  --lp-border: #2b2b3d;
+  --lp-border-muted: #1c1c28;
+  --lp-border-focus: #2735ff;
+  --lp-text-muted: #7f7f8f;
+  --lp-text-faint: #484858;
+  --lp-accent: #2735ff;
+  --lp-accent-muted: #8f99ff;
+  --lp-focus: #2735ff;
+  --lp-status-todo: #7f7f8f;
+  --lp-status-doing: #8f99ff;
+  --lp-status-done: #9fd8b4;
+  --lp-status-blocked: #ee8d9b;
 
-  --chart-1: #2563eb;
-  --chart-2: #06b6d4;
-  --chart-3: #8f99ff;
-  --chart-4: #10b981;
-  --chart-5: #ef4444;
+  --background: var(--lp-surface);
+  --foreground: #f4f4f1;
+  --card: var(--lp-surface-raised);
+  --card-foreground: #f4f4f1;
+  --popover: var(--lp-surface-overlay);
+  --popover-foreground: #f4f4f1;
+  --primary: var(--lp-accent);
+  --primary-foreground: #f4f4f1;
+  --secondary: var(--lp-surface-alt);
+  --secondary-foreground: #f4f4f1;
+  --muted: var(--lp-surface-alt);
+  --muted-foreground: var(--lp-text-muted);
+  --accent: var(--lp-surface-overlay);
+  --accent-foreground: #f4f4f1;
+  --accent-soft: var(--lp-accent-muted);
+  --destructive: var(--lp-status-blocked);
+  --border: var(--lp-border);
+  --input: var(--lp-border);
+  --ring: var(--lp-focus);
 
-  --sidebar: #131316;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #2563eb;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1f1f23;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #27272a;
-  --sidebar-ring: #06b6d4;
+  --chart-1: #8f99ff;
+  --chart-2: #2735ff;
+  --chart-3: #f4f4f1;
+  --chart-4: #7f7f8f;
+  --chart-5: #505bfd;
+
+  --sidebar: var(--lp-surface-alt);
+  --sidebar-foreground: #f4f4f1;
+  --sidebar-primary: var(--lp-accent);
+  --sidebar-primary-foreground: #f4f4f1;
+  --sidebar-accent: var(--lp-surface-overlay);
+  --sidebar-accent-foreground: #f4f4f1;
+  --sidebar-border: var(--lp-border);
+  --sidebar-ring: var(--lp-focus);
 
   --radius: 0.75rem;
 }
@@ -155,21 +219,17 @@
     @apply border-border outline-ring/50;
   }
 
-  html {
-    color-scheme: dark;
-  }
-
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
 
   ::selection {
-    background: var(--brand-gold);
-    color: var(--background);
+    background: var(--lp-accent);
+    color: #f4f4f1;
   }
 
   :where(a, summary):not([data-slot="button"]):focus-visible {
-    outline: 2px solid var(--brand-cyan);
+    outline: 2px solid var(--lp-border-focus);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -191,38 +251,6 @@
 }
 
 @layer utilities {
-  .cinema-grid {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: 72px 72px;
-    -webkit-mask-image: radial-gradient(
-      ellipse at 50% 0%,
-      black 10%,
-      transparent 75%
-    );
-    mask-image: radial-gradient(ellipse at 50% 0%, black 10%, transparent 75%);
-  }
-
-  .cinema-vignette {
-    background:
-      radial-gradient(
-        ellipse at 50% -10%,
-        rgb(37 99 235 / 0.22),
-        transparent 55%
-      ),
-      radial-gradient(
-        ellipse at 100% 10%,
-        rgb(245 158 11 / 0.16),
-        transparent 50%
-      ),
-      radial-gradient(
-        ellipse at 0% 40%,
-        rgb(6 182 212 / 0.12),
-        transparent 50%
-      );
-  }
-
   [data-reveal="pending"] {
     opacity: 0;
     transform: translate3d(0, 1.25rem, 0);

@@ -18,8 +18,8 @@ export function Dispatch() {
             intro={COPY.dispatch.intro}
             className="mb-6"
           />
-          <p className="mb-6 w-fit rounded-lg border border-border bg-card/70 px-3 py-2 font-mono text-sm text-foreground shadow-glow">
-            <span className="text-brand-cyan">$</span> lpui dispatch --plan 23
+          <p className="mb-6 w-fit rounded-lg border border-border bg-card/70 px-3 py-2 font-mono text-sm text-foreground">
+            <span className="text-accent-soft">$</span> lpui dispatch --plan 23
           </p>
           <Card className="border-border bg-card/60">
             <CardContent className="grid gap-5 p-5 sm:grid-cols-2">

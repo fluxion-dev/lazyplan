@@ -43,7 +43,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("mb-10 max-w-2xl md:mb-14", className)}>
-      <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-brand-cyan uppercase">
+      <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-accent-soft uppercase">
         {eyebrow}
       </p>
       <h2 className="mb-4 text-headline leading-headline font-bold tracking-headline text-balance text-foreground">

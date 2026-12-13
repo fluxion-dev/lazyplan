@@ -14,19 +14,17 @@ export function Hero() {
       className="relative overflow-hidden px-6 pt-24 pb-20 text-center md:pt-32 md:pb-24"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 cinema-grid opacity-70" />
-        <div className="absolute inset-0 cinema-vignette" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-background" />
       </div>
 
       <div className="relative mx-auto max-w-4xl">
         <Badge
           variant="outline"
-          className="mb-5 h-auto gap-2 border-border bg-card/60 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.16em] text-brand-cyan uppercase shadow-glow"
+          className="mb-5 h-auto gap-2 border-border bg-card/60 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.16em] text-accent-soft uppercase"
         >
           <span
             aria-hidden="true"
-            className="size-1.5 rounded-full bg-brand-gold"
+            className="size-1.5 rounded-full bg-primary"
           />
           {COPY.hero.badge}
         </Badge>

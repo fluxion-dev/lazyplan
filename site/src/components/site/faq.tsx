@@ -22,7 +22,7 @@ export function Faq() {
           <div className="flex flex-col gap-3 text-sm">
             <a
               href={DOCS_URL}
-              className="text-brand-cyan underline-offset-4 hover:text-foreground hover:underline"
+              className="text-accent-soft underline-offset-4 hover:text-foreground hover:underline"
             >
               Read the usage guide
             </a>

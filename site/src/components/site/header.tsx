@@ -1,4 +1,5 @@
-import { Menu } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Menu, Moon, Sun } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -10,6 +11,42 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { NAV_LINKS } from "@/data/site"
+
+const THEME_KEY = "lp-theme"
+
+function ThemeToggle() {
+  // Dark-default initial state matches the prerendered markup; the real
+  // class (set pre-paint in index.html) is read only after hydration.
+  const [dark, setDark] = useState(true)
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"))
+  }, [])
+
+  function toggleTheme() {
+    const next = !document.documentElement.classList.contains("dark")
+    document.documentElement.classList.toggle("dark", next)
+    document.documentElement.style.colorScheme = next ? "dark" : "light"
+    try {
+      localStorage.setItem(THEME_KEY, next ? "dark" : "light")
+    } catch {
+      // Storage unavailable (private mode); the class still flips.
+    }
+    setDark(next)
+  }
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+    >
+      {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+    </Button>
+  )
+}
 
 export function Header() {
   return (
@@ -60,6 +97,8 @@ export function Header() {
             <a href="#install">Install</a>
           </Button>
         </div>
+
+        <ThemeToggle />
 
         <Sheet>
           <SheetTrigger asChild>

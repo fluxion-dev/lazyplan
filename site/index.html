@@ -1,12 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem("lp-theme");
+    var dark =
+      stored === "dark" ||
+      (stored !== "light" &&
+        !window.matchMedia("(prefers-color-scheme: light)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  } catch (e) {
+    document.documentElement.classList.add("dark");
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lazyplan — plan it, dispatch it, prove it</title>
 <meta name="description" content="A local plan your coding agents can read: draft review before the queue, lanes and worktrees for parallel agents, and proof attached to every acceptance criterion.">
 <meta name="author" content="Brad Lindsay">
-<meta name="theme-color" content="#09090B">
+<meta name="theme-color" content="#050507">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fluxion-dev.github.io/lazyplan/">
 <meta property="og:title" content="lazyplan — plan it, dispatch it, prove it">

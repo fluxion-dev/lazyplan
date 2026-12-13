@@ -13,14 +13,14 @@ export function HowItWorks() {
       <div className="relative">
         <div
           aria-hidden="true"
-          className="absolute top-6 right-0 left-0 hidden h-px bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent md:block"
+          className="absolute top-6 right-0 left-0 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block"
         />
         <ol className="relative grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3">
           {COPY.workflow.steps.map((step, index) => (
             <li key={step.number}>
               <Reveal delay={index * 80}>
                 <div className="flex flex-col items-start gap-3">
-                  <span className="relative flex size-12 items-center justify-center rounded-full border border-border bg-background font-mono text-sm font-bold text-brand-gold shadow-glow">
+                  <span className="relative flex size-12 items-center justify-center rounded-full border border-border bg-background font-mono text-sm font-bold text-accent-soft">
                     {step.number}
                   </span>
                   <h3 className="m-0 text-xl font-semibold tracking-headline text-foreground">

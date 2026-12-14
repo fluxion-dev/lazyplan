@@ -78,18 +78,20 @@ export function DownloadStats() {
       id="download-stats"
       aria-label="Downloads"
       className={cn(
-        "mx-auto mt-8 max-w-md border-border bg-card/60",
+        "mt-8 w-fit border-border bg-card",
         !stats && "hidden"
       )}
     >
-      <CardContent className="text-center">
-        <p className="mb-0 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-          Downloads
-        </p>
-        <p className="mt-1 mb-0 text-3xl font-bold text-foreground">
-          <span id="stats-downloads">{stats?.downloads ?? "—"}</span>
-        </p>
-        <p className="mt-2 mb-0 text-xs text-muted-foreground">
+      <CardContent className="flex flex-wrap items-baseline gap-x-8 gap-y-1">
+        <div>
+          <p className="mb-0 font-mono text-[0.68rem] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+            Downloads
+          </p>
+          <p className="mt-1 mb-0 font-mono text-3xl font-bold text-foreground">
+            <span id="stats-downloads">{stats?.downloads ?? "—"}</span>
+          </p>
+        </div>
+        <p className="mb-0 font-mono text-xs text-muted-foreground">
           Updated <span id="stats-updated">{stats?.updated ?? "—"}</span>
         </p>
       </CardContent>

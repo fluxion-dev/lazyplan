@@ -33,8 +33,7 @@ from .base import _Form, _row
 
 STATUS_HELP = """
 STATUS
-  📝 todo · 🔨 doing · 🔍 review · 🚧 blocked · ✅ done
-  narrow or ASCII terminals show ○ ◐ ? ! ●
+  ○ todo · ◐ doing · ? review · ! blocked · ● done
 """
 
 SETUP_HELP = """

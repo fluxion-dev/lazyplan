@@ -7,7 +7,8 @@ import { Section } from "./section"
 export function GetStarted() {
   return (
     <Section id="get-started" padded={false} className="max-w-5xl pb-20 md:pb-28">
-      <Card className="border-border bg-card/70 px-6 py-12 text-center shadow-xl shadow-black/30 md:px-12">
+      <Card className="relative overflow-hidden border-border bg-card px-6 py-12 text-center md:px-12">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-primary" />
         <CardContent>
           <h2 className="mb-3 text-headline leading-headline font-bold tracking-headline text-balance text-foreground">
             {COPY.cta.title}

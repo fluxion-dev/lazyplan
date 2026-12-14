@@ -117,8 +117,8 @@ class CriterionFormTest(unittest.IsolatedAsyncioTestCase):
             app.push_screen(hub)
             await pilot.pause()
             labels = [entry.label for entry in hub.entries]
-            self.assertTrue(any(label.startswith("✅ C") for label in labels))
-            self.assertTrue(any(label.startswith("📝 C") for label in labels))
+            self.assertTrue(any(label.startswith("● C") for label in labels))
+            self.assertTrue(any(label.startswith("○ C") for label in labels))
             for label in labels:
                 self.assertNotIn("[x]", label)
                 self.assertNotIn("[ ]", label)

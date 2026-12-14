@@ -137,15 +137,15 @@ class TestCaptureStory(unittest.TestCase):
 class TestStoryCopy(unittest.TestCase):
     def test_copy_leads_with_plan_dispatch_proof(self):
         source = COPY.read_text(encoding="utf-8")
-        self.assertIn('title: ["Plan it.", "Dispatch it.", "Prove it."]', source)
-        self.assertIn("One plan. Many lanes. Proof attached.", source)
+        self.assertIn('title: ["Plan.", "Dispatch.", "Prove."]', source)
+        self.assertIn("One plan. Lanes. Proof.", source)
         self.assertIn("The work leaves a trail.", source)
 
     @unittest.skipUnless(has_built_site(), "site not built")
     def test_section_copy_is_rendered(self):
         page = page_html()
         for phrase in (
-            "One plan. Many lanes. Proof attached.",
+            "One plan. Lanes. Proof.",
             "Every row is a workspace.",
             "A wizard, not a config file.",
             "Milestones are lanes. Lanes run in waves.",

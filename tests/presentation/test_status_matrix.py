@@ -1,4 +1,4 @@
-"""Cross-surface emoji matrix: every state on every in-scope surface."""
+"""Cross-surface glyph matrix: every state on every in-scope surface."""
 
 from __future__ import annotations
 
@@ -74,33 +74,24 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             await self.open_tree(app, pilot)
 
             expected = {
-                ("task", self.todo.id): "📝",
-                ("task", self.doing.id): "🔨",
-                ("task", self.blocked.id): "🚧",
-                ("task", self.done.id): "✅",
-                ("plan", self.plan.id): "🔍",  # blocked work rolls review up
+                ("task", self.todo.id): "○",
+                ("task", self.doing.id): "◐",
+                ("task", self.blocked.id): "!",
+                ("task", self.done.id): "●",
+                ("plan", self.plan.id): "?",  # blocked work rolls review up
             }
             for key, mark in expected.items():
                 with self.subTest(key=key, width="wide"):
                     self.assertTrue(self.row(app, key).endswith(mark))
                     self.assert_no_state_words(self.row(app, key))
 
-            app._apply_layout(design.EMOJI_MIN_WIDTH - 1)  # type: ignore[attr-defined]
+            app._apply_layout(40)  # type: ignore[attr-defined]
             app.refresh_all()  # type: ignore[attr-defined]
             await settle_reflow(app, pilot)
 
-            fallback = {
-                ("task", self.todo.id): "○",
-                ("task", self.doing.id): "◐",
-                ("task", self.blocked.id): "!",
-                ("task", self.done.id): "●",
-                ("plan", self.plan.id): "?",
-            }
-            for key, mark in fallback.items():
+            for key, mark in expected.items():
                 with self.subTest(key=key, width="narrow"):
                     self.assertTrue(self.row(app, key).endswith(mark))
-                    for emoji in ("📝", "🔨", "🔍", "🚧", "✅"):
-                        self.assertNotIn(emoji, self.row(app, key))
 
     async def test_plan_review_panel_reads_review_and_done_tasks_read_done(self) -> None:
         app = create_app(str(self.store.path))
@@ -109,8 +100,8 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             await self.open_tree(app, pilot)
             plan_key = ("plan", self.done_plan.id)
             task_key = ("task", self.done_task.id)
-            self.assertTrue(self.row(app, plan_key).endswith("🔍"))
-            self.assertTrue(self.row(app, task_key).endswith("✅"))
+            self.assertTrue(self.row(app, plan_key).endswith("?"))
+            self.assertTrue(self.row(app, task_key).endswith("●"))
             self.assert_no_state_words(self.row(app, plan_key))
 
             app._apply_layout(40)  # type: ignore[attr-defined]
@@ -125,14 +116,13 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
         async with app.run_test(size=(140, 40)) as pilot:
             await pilot.pause(0.6)
             body = str(app.query_one("#agents-body").render())
-            self.assertIn("🔨 @claude", body)
+            self.assertIn("◐ @claude", body)
 
             app._apply_layout(40)  # type: ignore[attr-defined]
             app.update_agents()  # type: ignore[attr-defined]
             await pilot.pause()
             body = str(app.query_one("#agents-body").render())
             self.assertIn("◐ @claude", body)
-            self.assertNotIn("🔨", body)
 
     async def test_hub_status_rows_matrix_wide_and_narrow(self) -> None:
         done = self.store.add_criteria("plan", self.plan.id, "Finished criterion", actor="test")
@@ -145,8 +135,8 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             app.push_screen(hub)
             await pilot.pause()
             labels = [entry.label for entry in hub.entries]
-            self.assertTrue(any(label.startswith("✅ C") for label in labels))
-            self.assertTrue(any(label.startswith("📝 C") for label in labels))
+            self.assertTrue(any(label.startswith("● C") for label in labels))
+            self.assertTrue(any(label.startswith("○ C") for label in labels))
 
             app._apply_layout(40)  # type: ignore[attr-defined]
             hub.on_resize()
@@ -154,9 +144,6 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             labels = [entry.label for entry in hub.entries]
             self.assertTrue(any(label.startswith("● C") for label in labels))
             self.assertTrue(any(label.startswith("○ C") for label in labels))
-            for label in labels:
-                for emoji in ("📝", "🔨", "🔍", "🚧", "✅"):
-                    self.assertNotIn(emoji, label)
 
     async def test_status_line_matrix_wide_and_narrow(self) -> None:
         app = create_app(str(self.store.path))
@@ -166,13 +153,13 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             app.select_row("task", self.doing.id)  # type: ignore[attr-defined]
             await pilot.pause()
             head = str(app.query_one("#preview-head").render())
-            self.assertIn("🔨", head)
+            self.assertIn("◐", head)
             self.assertNotIn("doing", head)
 
             app.select_row("milestone", self.milestone.id)  # type: ignore[attr-defined]
             await pilot.pause()
             body = app.query_one("#preview-body").source or ""
-            self.assertIn(f"T{self.blocked.id}  Blocked work · 🚧", body)
+            self.assertIn(f"T{self.blocked.id}  Blocked work · !", body)
 
             app._apply_layout(40)  # type: ignore[attr-defined]
             app.update_preview(force=True)  # type: ignore[attr-defined]
@@ -193,7 +180,7 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             Task(id=3, milestone_id=1, title="Three", status=Status.TODO, blocked=True),
             Task(id=4, milestone_id=1, title="Four", status=Status.DONE),
         ]
-        expected = {1: "📝", 2: "🔨", 3: "🚧", 4: "✅"}
+        expected = {1: "○", 2: "◐", 3: "!", 4: "●"}
         order = list(states)
         random.Random(28).shuffle(order)
         for task in order:
@@ -208,10 +195,10 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
             await self.open_tree(app, pilot)
             tree = app.query_one("#tree", Tree)
             rows = (
-                (("plan", self.plan.id), 3, "🔍", True),
-                (("milestone", self.milestone.id), 7, "🔍", True),
-                (("task", self.todo.id), 11, "📝", False),
-                (("task", self.doing.id), 11, "🔨", False),
+                (("plan", self.plan.id), 3, "?", True),
+                (("milestone", self.milestone.id), 7, "?", True),
+                (("task", self.todo.id), 11, "○", False),
+                (("task", self.doing.id), 11, "◐", False),
             )
             for key, depth, mark, has_progress in rows:
                 with self.subTest(key=key):
@@ -220,12 +207,12 @@ class TestStatusMatrix(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(cell_len(row), width)
                     self.assertTrue(row.endswith(mark))
                     self.assertFalse(row.startswith(mark))
-                    self.assertEqual(cell_len(row) - cell_len(mark), width - 2)
+                    self.assertEqual(cell_len(row) - cell_len(mark), width - 1)
                     if has_progress:
-                        self.assertEqual(row.index("/"), width - 5)
+                        self.assertEqual(row.index("/"), width - 4)
 
             before = tree.size.width
-            app._apply_layout(design.EMOJI_MIN_WIDTH - 1)  # type: ignore[attr-defined]
+            app._apply_layout(40)  # type: ignore[attr-defined]
             app.refresh_all()  # type: ignore[attr-defined]
             await wait_for_tree_resize(app, pilot, before)
             fallback = self.row(app, ("task", self.todo.id))

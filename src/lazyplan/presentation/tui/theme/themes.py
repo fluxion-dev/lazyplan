@@ -9,78 +9,62 @@ from textual.app import App
 from textual.theme import Theme
 
 from ...setup.state import load_state, save_state
-from .tokens import DARK_TOKENS, LIGHT_TOKENS, VOID_TOKENS
+from .tokens import DARK_TOKENS, LIGHT_TOKENS
 
-DARK_NAME = "lazyplan-dark"
-LIGHT_NAME = "lazyplan-light"
-VOID_NAME = "lazyplan-void"
+DARK_NAME = "ultramarine"
+LIGHT_NAME = "ultramarine-light"
 ENV_VAR = "LAZYPLAN_THEME"
 
 LAZYPLAN_DARK = Theme(
     name=DARK_NAME,
-    primary="#89b4fa",
-    secondary="#cba6f7",
-    accent="#b4befe",
-    warning="#f9e2af",
-    error="#f38ba8",
-    success="#a6e3a1",
-    foreground="#cdd6f4",
-    background="#1e1e2e",
-    surface="#313244",
-    panel="#181825",
-    boost="#11111b",
+    primary="#2735ff",
+    secondary="#8f99ff",
+    accent="#2735ff",
+    warning="#e0b25a",
+    error="#ee8d9b",
+    success="#9fd8b4",
+    foreground="#f4f4f1",
+    background="#050507",
+    surface="#101019",
+    panel="#0a0a10",
+    boost="#1c1c28",
     dark=True,
     variables=dict(DARK_TOKENS),
 )
 
 LAZYPLAN_LIGHT = Theme(
     name=LIGHT_NAME,
-    primary="#1e66f5",
-    secondary="#8839ef",
-    accent="#7287fd",
-    warning="#df8e1d",
-    error="#d20f39",
-    success="#40a02b",
-    foreground="#4c4f69",
-    background="#eff1f5",
-    surface="#ccd0da",
-    panel="#e6e9ef",
+    primary="#2735ff",
+    secondary="#505bfd",
+    accent="#2735ff",
+    warning="#946f1f",
+    error="#c21f30",
+    success="#2f7d4e",
+    foreground="#141419",
+    background="#f4f4f1",
+    surface="#e2e2de",
+    panel="#ececea",
     boost="#ffffff",
     dark=False,
     variables=dict(LIGHT_TOKENS),
 )
 
-LAZYPLAN_VOID = Theme(
-    name=VOID_NAME,
-    primary="#89b4fa",
-    secondary="#cba6f7",
-    accent="#b4befe",
-    warning="#f9e2af",
-    error="#f38ba8",
-    success="#a6e3a1",
-    foreground="#cdd6f4",
-    background="#000000",
-    surface="#16161f",
-    panel="#070709",
-    boost="#0a0a10",
-    dark=True,
-    variables=dict(VOID_TOKENS),
-)
-
-#: Registration and cycling order: mocha, OLED void, latte.
-THEMES: tuple[Theme, ...] = (LAZYPLAN_DARK, LAZYPLAN_VOID, LAZYPLAN_LIGHT)
+#: Registration and cycling order: ultramarine, ultramarine-light.
+THEMES: tuple[Theme, ...] = (LAZYPLAN_DARK, LAZYPLAN_LIGHT)
 THEME_NAMES: tuple[str, ...] = tuple(theme.name for theme in THEMES)
 
 _ALIASES = {
+    "ultramarine": DARK_NAME,
+    "ultramarine-light": LIGHT_NAME,
     "dark": DARK_NAME,
     "mocha": DARK_NAME,
     "lazyplan-dark": DARK_NAME,
     "lazyplan_dark": DARK_NAME,
-    "void": VOID_NAME,
-    "oled": VOID_NAME,
-    "black": VOID_NAME,
-    "lazyplan-void": VOID_NAME,
-    "lazyplan_void": VOID_NAME,
+    "void": DARK_NAME,
+    "oled": DARK_NAME,
+    "black": DARK_NAME,
+    "lazyplan-void": DARK_NAME,
+    "lazyplan_void": DARK_NAME,
     "light": LIGHT_NAME,
     "latte": LIGHT_NAME,
     "lazyplan-light": LIGHT_NAME,

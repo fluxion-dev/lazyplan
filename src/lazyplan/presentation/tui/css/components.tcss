@@ -35,7 +35,7 @@
     content-align: center middle;
     text-align: center;
     color: $lp-text-muted;
-    padding: 1 2;
+    padding: 1 1;
 }
 
 #tree-empty,
@@ -69,12 +69,12 @@
 
 .plan-tree:focus > .tree--cursor {
     background: $lp-cursor;
-    color: $lp-accent;
+    color: $foreground;
     text-style: bold;
 }
 
 .preview-error,
 .git-error {
     color: $lp-status-blocked;
-    padding: 1 2;
+    padding: 1 1;
 }

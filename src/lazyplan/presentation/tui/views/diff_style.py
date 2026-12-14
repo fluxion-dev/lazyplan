@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from ..theme.tokens import DARK_TOKENS
+
 FOLD_AFTER = 6
 FOLD_KEEP = 3
 
@@ -16,39 +18,49 @@ ACTION_SLOT = {
     "move": "move",
 }
 
+#: Fallback syntax styles are the dark palette's syntax tokens; ``text``
+#: stays unstyled so plain context lines carry no colour of their own.
 _DEFAULT_SYNTAX: dict[str, str] = {
-    "comment": "italic #6c7086",
-    "keyword": "bold #cba6f7",
-    "string": "#a6e3a1",
-    "number": "#fab387",
-    "function": "#89b4fa",
-    "class": "#f9e2af",
-    "builtin": "#f5c2e7",
-    "decorator": "#f5c2e7",
-    "operator": "#89dceb",
-    "punct": "#bac2de",
+    "comment": f"italic {DARK_TOKENS['lp-syntax-comment']}",
+    "keyword": f"bold {DARK_TOKENS['lp-syntax-keyword']}",
+    "string": DARK_TOKENS["lp-syntax-string"],
+    "number": DARK_TOKENS["lp-syntax-number"],
+    "function": DARK_TOKENS["lp-syntax-function"],
+    "class": DARK_TOKENS["lp-syntax-class"],
+    "builtin": DARK_TOKENS["lp-syntax-builtin"],
+    "decorator": DARK_TOKENS["lp-syntax-decorator"],
+    "operator": DARK_TOKENS["lp-syntax-operator"],
+    "punct": DARK_TOKENS["lp-syntax-punct"],
     "text": "",
 }
 
 
 @dataclass(frozen=True)
 class DiffPalette:
-    """Colours and syntax styles for one theme."""
+    """Colours and syntax styles for one theme.
 
-    add: str = "#a6e3a1"
-    remove: str = "#f38ba8"
-    add_bg: str = "#1e3a2a"
-    remove_bg: str = "#3a1e2a"
-    hunk: str = "#89b4fa"
-    hunk_bg: str = "#1e2a3a"
-    change: str = "#f9e2af"
-    move: str = "#94e2d5"
-    file: str = "#b4befe"
-    file_bg: str = "#2a2a3e"
-    gutter: str = "#6c7086"
-    context: str = "#a6adc8"
-    emphasis_add: str = "bold #a6e3a1 on #2f5f3f"
-    emphasis_remove: str = "bold #f38ba8 on #5f2f3f"
+    Field defaults are the dark Ultramarine tokens, so a theme that omits
+    a key still paints the poster-black cut.
+    """
+
+    add: str = DARK_TOKENS["lp-diff-add"]
+    remove: str = DARK_TOKENS["lp-diff-remove"]
+    add_bg: str = DARK_TOKENS["lp-diff-add-bg"]
+    remove_bg: str = DARK_TOKENS["lp-diff-remove-bg"]
+    hunk: str = DARK_TOKENS["lp-diff-hunk"]
+    hunk_bg: str = DARK_TOKENS["lp-diff-hunk-bg"]
+    change: str = DARK_TOKENS["lp-diff-change"]
+    move: str = DARK_TOKENS["lp-diff-move"]
+    file: str = DARK_TOKENS["lp-accent"]
+    file_bg: str = DARK_TOKENS["lp-surface-raised"]
+    gutter: str = DARK_TOKENS["lp-text-faint"]
+    context: str = DARK_TOKENS["lp-text-muted"]
+    emphasis_add: str = (
+        f"bold {DARK_TOKENS['lp-diff-add']} on {DARK_TOKENS['lp-diff-emphasis-add']}"
+    )
+    emphasis_remove: str = (
+        f"bold {DARK_TOKENS['lp-diff-remove']} on {DARK_TOKENS['lp-diff-emphasis-remove']}"
+    )
     syntax: Mapping[str, str] = field(default_factory=dict)
 
     @classmethod
@@ -69,11 +81,11 @@ class DiffPalette:
             context=theme.get("lp-text-muted", cls.context),
             emphasis_add=(
                 f"bold {theme.get('lp-diff-add', cls.add)} "
-                f"on {theme.get('lp-diff-emphasis-add', '#2f5f3f')}"
+                f"on {theme.get('lp-diff-emphasis-add', DARK_TOKENS['lp-diff-emphasis-add'])}"
             ),
             emphasis_remove=(
                 f"bold {theme.get('lp-diff-remove', cls.remove)} "
-                f"on {theme.get('lp-diff-emphasis-remove', '#5f2f3f')}"
+                f"on {theme.get('lp-diff-emphasis-remove', DARK_TOKENS['lp-diff-emphasis-remove'])}"
             ),
             syntax={
                 kind: theme.get(f"lp-syntax-{kind}", default)

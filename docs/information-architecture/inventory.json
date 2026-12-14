@@ -3015,7 +3015,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "L",
         "label": "Log",
-        "line": "118",
+        "line": "117",
         "screen": "app"
       },
       {
@@ -3023,7 +3023,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "S",
         "label": "Setup",
-        "line": "104",
+        "line": "103",
         "screen": "app"
       },
       {
@@ -3031,7 +3031,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "T",
         "label": "Timeline",
-        "line": "103",
+        "line": "102",
         "screen": "app"
       },
       {
@@ -3039,7 +3039,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "U",
         "label": "Update",
-        "line": "116",
+        "line": "115",
         "screen": "app"
       },
       {
@@ -3047,7 +3047,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "W",
         "label": "Notes",
-        "line": "117",
+        "line": "116",
         "screen": "app"
       },
       {
@@ -3055,7 +3055,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "Z",
         "label": "Fold all",
-        "line": "112",
+        "line": "111",
         "screen": "app"
       },
       {
@@ -3063,7 +3063,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "a",
         "label": "Criterion",
-        "line": "108",
+        "line": "107",
         "screen": "app"
       },
       {
@@ -3071,7 +3071,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "d",
         "label": "Delete",
-        "line": "109",
+        "line": "108",
         "screen": "app"
       },
       {
@@ -3079,7 +3079,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "e",
         "label": "Edit",
-        "line": "106",
+        "line": "105",
         "screen": "app"
       },
       {
@@ -3087,7 +3087,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "escape",
         "label": "Back",
-        "line": "100",
+        "line": "99",
         "screen": "app"
       },
       {
@@ -3095,7 +3095,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "g",
         "label": "Source",
-        "line": "110",
+        "line": "109",
         "screen": "app"
       },
       {
@@ -3103,7 +3103,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "i",
         "label": "Icons",
-        "line": "102",
+        "line": "101",
         "screen": "app"
       },
       {
@@ -3111,7 +3111,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "m",
         "label": "Maintain",
-        "line": "115",
+        "line": "114",
         "screen": "app"
       },
       {
@@ -3119,7 +3119,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "n",
         "label": "New",
-        "line": "105",
+        "line": "104",
         "screen": "app"
       },
       {
@@ -3127,7 +3127,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "r",
         "label": "Refresh",
-        "line": "114",
+        "line": "113",
         "screen": "app"
       },
       {
@@ -3135,7 +3135,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "s",
         "label": "Status",
-        "line": "107",
+        "line": "106",
         "screen": "app"
       },
       {
@@ -3143,7 +3143,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "slash",
         "label": "Filter",
-        "line": "113",
+        "line": "112",
         "screen": "app"
       },
       {
@@ -3151,7 +3151,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "t",
         "label": "Theme",
-        "line": "101",
+        "line": "100",
         "screen": "app"
       },
       {
@@ -3159,7 +3159,7 @@
         "file": "src/lazyplan/presentation/tui/app.py",
         "key": "z",
         "label": "Fold",
-        "line": "111",
+        "line": "110",
         "screen": "app"
       },
       {
@@ -3721,7 +3721,7 @@
           {
             "action": "update_prompt",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "116"
+            "line": "115"
           },
           {
             "action": "update_prompt",
@@ -3756,7 +3756,7 @@
           {
             "action": "add_criterion",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "108"
+            "line": "107"
           },
           {
             "action": "annotate",
@@ -3781,7 +3781,7 @@
           {
             "action": "delete",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "109"
+            "line": "108"
           },
           {
             "action": "delete_annotation",
@@ -3801,7 +3801,7 @@
           {
             "action": "edit_selection",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "106"
+            "line": "105"
           },
           {
             "action": "edit_row",
@@ -3821,7 +3821,7 @@
           {
             "action": "clear_filter",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "100"
+            "line": "99"
           },
           {
             "action": "cancel",
@@ -3901,7 +3901,7 @@
           {
             "action": "source_trail",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "110"
+            "line": "109"
           },
           {
             "action": "source_hub",
@@ -3931,7 +3931,7 @@
           {
             "action": "new_context",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "105"
+            "line": "104"
           },
           {
             "action": "note",
@@ -3991,7 +3991,7 @@
           {
             "action": "refresh",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "114"
+            "line": "113"
           },
           {
             "action": "refresh",
@@ -4021,7 +4021,7 @@
           {
             "action": "toggle_status",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "107"
+            "line": "106"
           },
           {
             "action": "toggle_split",
@@ -4036,7 +4036,7 @@
           {
             "action": "filter_text",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "113"
+            "line": "112"
           },
           {
             "action": "filter",
@@ -4051,7 +4051,7 @@
           {
             "action": "cycle_theme",
             "file": "src/lazyplan/presentation/tui/app.py",
-            "line": "101"
+            "line": "100"
           },
           {
             "action": "apply_trim",

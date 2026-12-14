@@ -24,15 +24,23 @@ INDENT = ("", "  ", "    ")
 # -- setup wizard palette ---------------------------------------------------
 # ANSI codes stay here so setup output matches the TUI without a second
 # styling language. Callers opt in through color_enabled().
+#
+# Ultramarine: one cobalt accent does the work of the old five hues. The
+# legacy key names stay so setup call sites keep their meaning (accent,
+# success, notice, error, current choice) while every value moves to the
+# cobalt family; emphasis is carried by bold/dim at the call site and by
+# the glyph and words, not by a rainbow. Plain (non-tty) output never
+# reaches this map, so row grammar stays byte-identical.
 ANSI = {
     "reset": "\x1b[0m",
     "bold": "\x1b[1m",
     "dim": "\x1b[2m",
-    "cyan": "\x1b[36m",
-    "green": "\x1b[32m",
-    "yellow": "\x1b[33m",
-    "red": "\x1b[31m",
-    "white": "\x1b[97m",
+    # Legacy names -> cobalt family (bright blue 94 is the accent).
+    "cyan": "\x1b[94m",
+    "green": "\x1b[34m",
+    "yellow": "\x1b[94m",
+    "red": "\x1b[1;34m",
+    "white": "\x1b[94m",
 }
 
 # The live maps start on the classic palette and ``apply_icons`` rewrites them

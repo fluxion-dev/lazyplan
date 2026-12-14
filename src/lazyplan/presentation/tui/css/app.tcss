@@ -17,7 +17,7 @@
 
 .plan-panel {
     width: 1fr;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     border-title-style: bold;
     border-title-align: left;
@@ -40,7 +40,7 @@
     height: 1fr;
     min-height: 8;
     padding: 0 1;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     border-title-style: bold;
     border-title-align: left;
@@ -92,7 +92,7 @@
     min-height: 3;
     max-height: 10;
     padding: 0 1;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     border-title-style: bold;
     border-title-align: left;
@@ -109,7 +109,7 @@
     min-height: 3;
     max-height: 8;
     padding: 0 1;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     border-title-style: bold;
     border-title-align: left;
@@ -126,7 +126,7 @@
     min-height: 11;
     max-height: 16;
     padding: 0;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     border-title-style: bold;
 }
@@ -136,7 +136,7 @@
     height: 1;
     background: $lp-surface-alt;
     color: $lp-text-muted;
-    padding: 0 2;
+    padding: 0 1;
 }
 
 #main.narrow {
@@ -195,7 +195,7 @@
 
 .plan-panel:focus-within,
 #preview:focus-within {
-    border: round $lp-border-focus;
+    border: tall $lp-border-focus;
     border-title-color: $lp-border-focus;
 }
 

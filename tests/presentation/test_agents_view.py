@@ -39,11 +39,11 @@ class TestClaimLine(unittest.TestCase):
 
     def test_line_names_actor_task_plan_and_age(self) -> None:
         text = plain(claim_line(claim(12, "claude", self.now - 300), self.now))
-        self.assertEqual(text, "🔨 @claude T12 Task 12 · P3 Agents from claims · 5m")
-
-    def test_fallback_line_uses_the_single_cell_glyph(self) -> None:
-        text = plain(claim_line(claim(12, "claude", self.now - 300), self.now, emoji=False))
         self.assertEqual(text, "◐ @claude T12 Task 12 · P3 Agents from claims · 5m")
+
+    def test_line_uses_the_single_cell_glyph_at_narrow_width(self) -> None:
+        text = plain(claim_line(claim(12, "claude", self.now - 300), self.now, 40))
+        self.assertTrue(text.startswith("◐ @claude"))
 
     def test_ages_past_an_hour_read_hours_and_minutes(self) -> None:
         text = plain(claim_line(claim(12, "claude", self.now - 3_900), self.now))

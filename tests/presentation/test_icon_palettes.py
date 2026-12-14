@@ -74,9 +74,9 @@ class IconPaletteTest(unittest.TestCase):
     def test_apply_icons_updates_every_shared_map(self) -> None:
         self.assertEqual(design.apply_icons("blocks"), "blocks")
         self.assertEqual(design.active_icons(), "blocks")
-        self.assertEqual(design.status_word("todo"), "□")
-        self.assertEqual(design.status_word("doing"), "◪")
-        self.assertEqual(design.STATUS_GLYPH["done"], "■")
+        self.assertEqual(design.status_word("todo"), "○")
+        self.assertEqual(design.status_word("doing"), "◐")
+        self.assertEqual(design.STATUS_GLYPH["done"], "●")
         self.assertEqual(design.KIND_ICON["plan"], "◆")
         self.assertEqual(design.SECTION_ICON["git"], "⎇")
         self.assertEqual(design.STATE_ICON["dirty"], "■")
@@ -110,7 +110,7 @@ class IconPaletteTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {design.ICON_ENV: "blocks"}):
             with redirect_stdout(buf):
                 self.assertEqual(lpui_main(["--db", self.db, "list"]), 0)
-        self.assertIn("□ P1 Demo", buf.getvalue())
+        self.assertIn("○ P1 Demo", buf.getvalue())
 
     def test_the_cli_draws_the_remembered_palette(self) -> None:
         Store(self.db).add_plan("Demo")
@@ -159,7 +159,7 @@ class IconCycleTest(unittest.IsolatedAsyncioTestCase):
         save_state(SetupState(icons="marks"), self.home)
         create_app(self.db)
         self.assertEqual(design.active_icons(), "marks")
-        self.assertEqual(design.STATUS_GLYPH["done"], "✓")
+        self.assertEqual(design.STATUS_GLYPH["done"], "●")
 
 
 if __name__ == "__main__":

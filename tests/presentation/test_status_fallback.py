@@ -1,11 +1,10 @@
-"""Responsive status marks: emoji on wide terminals, glyphs when narrow or ASCII."""
+"""Glyph-only status marks: one single-cell mark at every width."""
 
 from __future__ import annotations
 
 import os
 import tempfile
 import unittest
-from unittest import mock
 
 from lazyplan.core.entities import Status
 from lazyplan.store import Store
@@ -19,6 +18,8 @@ try:
 except ImportError:  # pragma: no cover - textual not installed
     create_app = None  # type: ignore[assignment]
     Text = cell_len = Tree = None  # type: ignore[assignment,misc]
+
+GLYPHS = ("○", "◐", "?", "!", "●")
 
 
 @unittest.skipUnless(create_app is not None, "textual not installed")
@@ -47,26 +48,25 @@ class TestStatusFallback(unittest.IsolatedAsyncioTestCase):
         app.refresh_all()  # type: ignore[attr-defined]
         await pilot.pause()  # type: ignore[attr-defined]
 
-    async def test_a_narrow_terminal_switches_to_single_cell_glyphs(self) -> None:
+    async def test_the_mark_is_the_same_at_narrow_and_wide_widths(self) -> None:
         app = create_app(str(self.store.path))
         async with app.run_test(size=(120, 40)) as pilot:
             await pilot.pause()
             await self.expand(app, pilot)
             key = ("task", self.task.id)
-            self.assertTrue(self.row(app, key).endswith("🔨"))
+            self.assertTrue(self.row(app, key).endswith("◐"))
 
-            app._apply_layout(79)  # type: ignore[attr-defined]
+            app._apply_layout(40)  # type: ignore[attr-defined]
             await pilot.pause()
             app.refresh_all()  # type: ignore[attr-defined]
             await pilot.pause()
 
             plain = self.row(app, key)
             self.assertTrue(plain.endswith("◐"))
-            self.assertNotIn("🔨", plain)
             cells, width = self.row_cells(app, key, 11)
             self.assertEqual(cells, width)
 
-    async def test_widening_the_terminal_restores_emoji(self) -> None:
+    async def test_widening_the_terminal_keeps_the_glyph(self) -> None:
         app = create_app(str(self.store.path))
         async with app.run_test(size=(120, 40)) as pilot:
             await pilot.pause()
@@ -81,19 +81,7 @@ class TestStatusFallback(unittest.IsolatedAsyncioTestCase):
             app._apply_layout(120)  # type: ignore[attr-defined]
             app.refresh_all()  # type: ignore[attr-defined]
             await pilot.pause()
-            self.assertTrue(self.row(app, key).endswith("🔨"))
-
-    async def test_an_ascii_terminal_never_gets_emoji(self) -> None:
-        with mock.patch.dict(os.environ, {"TERM": "dumb"}):
-            app = create_app(str(self.store.path))
-            async with app.run_test(size=(160, 40)) as pilot:
-                await pilot.pause()
-                await self.expand(app, pilot)
-                self.assertFalse(app.state.emoji)
-                plain = self.row(app, ("task", self.task.id))
-                self.assertTrue(plain.endswith("◐"))
-                for emoji in ("📝", "🔨", "🔍", "🚧", "✅"):
-                    self.assertNotIn(emoji, plain)
+            self.assertTrue(self.row(app, key).endswith("◐"))
 
     async def test_the_wide_tree_keeps_its_exact_row_width(self) -> None:
         app = create_app(str(self.store.path))

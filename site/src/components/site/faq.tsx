@@ -22,7 +22,7 @@ export function Faq() {
           <div className="flex flex-col gap-3 text-sm">
             <a
               href={DOCS_URL}
-              className="text-brand-cyan underline-offset-4 hover:text-foreground hover:underline"
+              className="text-accent-soft underline-offset-4 hover:text-foreground hover:underline"
             >
               Read the usage guide
             </a>
@@ -37,7 +37,7 @@ export function Faq() {
         <Accordion
           type="single"
           collapsible
-          className="w-full rounded-2xl border border-border bg-card/60 px-6"
+          className="w-full rounded-none border border-border bg-card px-6"
         >
           {FAQ.map((item) => (
             <AccordionItem key={item.question} value={item.question}>

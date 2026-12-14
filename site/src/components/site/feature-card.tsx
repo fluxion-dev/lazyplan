@@ -30,16 +30,13 @@ export function FeatureCard({
   return (
     <Card
       className={cn(
-        "relative h-full overflow-hidden border-border bg-card/70 shadow-lg shadow-black/30",
+        "relative h-full overflow-hidden border-border bg-card",
         className
       )}
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/40 to-transparent"
-      />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-primary" />
       <CardHeader>
-        <div className="mb-2 flex size-9 items-center justify-center rounded-lg bg-secondary text-brand-cyan">
+        <div className="mb-2 flex size-9 items-center justify-center rounded-none bg-secondary text-accent-soft">
           <FeatureIcon name={icon} className="size-4" />
         </div>
         <CardTitle className="text-lg">{title}</CardTitle>

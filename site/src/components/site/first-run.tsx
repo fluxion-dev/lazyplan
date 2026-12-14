@@ -31,7 +31,7 @@ export function FirstRun() {
             intro={COPY.firstRun.intro}
             className="mb-8"
           />
-          <Card className="border-border bg-card/60">
+          <Card className="border-border bg-card">
             <CardContent className="grid gap-5 p-5 sm:grid-cols-2">
               {COPY.firstRun.points.map((point) => (
                 <div key={point.title}>
@@ -64,7 +64,7 @@ export function FirstRun() {
         </Reveal>
 
         <Reveal delay={100} className="lg:order-1">
-          <ScreenshotFigure screen={SETUP} glow="gold" />
+          <ScreenshotFigure screen={SETUP} />
         </Reveal>
       </div>
     </Section>

@@ -75,8 +75,8 @@ data with `lpui seed`.
   while feedback is open or a sketch is unformalized.
 - **Made for focus.** Plans stay as one-line summaries until you open them,
   branches stay open or closed exactly as you left them, large branches load on
-  demand, and the timeline waits for `T`. Three themes and five icon palettes
-  keep the screen yours.
+  demand, and the timeline waits for `T`. Two themes, `ultramarine` and
+  `ultramarine-light`, and five icon palettes keep the screen yours.
 - **Proof where you need it.** Criteria, evidence, questions, references,
   claims, agents, comments, commits, and pull requests are selectable hubs,
   not a wall of text.

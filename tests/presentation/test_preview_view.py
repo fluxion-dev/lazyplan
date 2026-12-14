@@ -373,21 +373,21 @@ class PreviewDocumentTest(unittest.TestCase):
         full = self.store.get_full("milestone", self.milestone.id)
         assert full is not None
         text = build_preview("milestone", self.milestone.id, full).render_markdown()
-        self.assertIn(f"- T{self.task.id}  Task title · 🔨", text)
+        self.assertIn(f"- T{self.task.id}  Task title · ◐", text)
         self.assertNotIn("· doing", text)
 
         self.store.set_blocked(self.task.id, True, "waiting", actor="t")
         full = self.store.get_full("milestone", self.milestone.id)
         assert full is not None
         text = build_preview("milestone", self.milestone.id, full).render_markdown()
-        self.assertIn(f"- T{self.task.id}  Task title · 🚧", text)
+        self.assertIn(f"- T{self.task.id}  Task title · !", text)
         self.assertNotIn("· blocked", text)
 
-    def test_narrow_preview_uses_single_cell_fallbacks(self) -> None:
+    def test_preview_uses_single_cell_glyphs(self) -> None:
         self.store.set_status_raw("task", self.task.id, Status.DOING)
         full = self.store.get_full("milestone", self.milestone.id)
         assert full is not None
-        text = build_preview("milestone", self.milestone.id, full, emoji=False).render_markdown()
+        text = build_preview("milestone", self.milestone.id, full).render_markdown()
         self.assertIn(f"- T{self.task.id}  Task title · ◐", text)
 
     def test_acceptance_rows_keep_plain_prose(self) -> None:
@@ -410,8 +410,8 @@ class PreviewDocumentTest(unittest.TestCase):
         heading = next(index for index, line in enumerate(lines) if line.startswith("## TASKS"))
         rows = [line for line in lines[heading + 1 :] if line.startswith("- ")]
         self.assertEqual(len(rows), 2)
-        self.assertEqual(rows[0], f"- T{self.task.id}  Task title · 📝")
-        self.assertEqual(rows[1], f"- T{second.id}  Second task · 📝")
+        self.assertEqual(rows[0], f"- T{self.task.id}  Task title · ○")
+        self.assertEqual(rows[1], f"- T{second.id}  Second task · ○")
         text = "\n".join(rows)
         self.assertNotIn("Task details", text)
         self.assertNotIn("Second details", text)
@@ -472,7 +472,7 @@ class PreviewDocumentTest(unittest.TestCase):
         self.assertEqual(len(head), 2)
         self.assertIn(f"M{task['milestone_id']}", text)
         self.assertIn(f"T{self.task.id}", text)
-        self.assertEqual(head[1], f"[dim]T{self.task.id} · M{task['milestone_id']} · 📝[/]")
+        self.assertEqual(head[1], f"[dim]T{self.task.id} · M{task['milestone_id']} · ○[/]")
         self.assertNotIn("▹", text)
         self.assertNotIn("◈", text)
         self.assertIn("## DETAILS", text)

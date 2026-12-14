@@ -31,16 +31,12 @@ const GROUPS = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-card/40 px-6 py-16">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 cinema-grid opacity-30"
-      />
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <a
               href="#top"
-              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground no-underline"
+              className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground uppercase no-underline"
             >
               <img
                 src="./logo.svg"
@@ -50,8 +46,13 @@ export function Footer() {
                 className="size-8"
                 aria-hidden="true"
               />
-              <span>
-                lazyplan<span className="text-brand-gold">.</span>
+              <span
+                style={{
+                  fontFamily:
+                    "'Archivo Narrow','Arial Narrow','Liberation Sans Narrow',sans-serif",
+                }}
+              >
+                lazyplan<span className="text-primary">.</span>
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm text-pretty text-muted-foreground">
@@ -63,7 +64,7 @@ export function Footer() {
           </div>
           {GROUPS.map((group) => (
             <div key={group.title}>
-              <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-brand-cyan uppercase">
+              <p className="mb-3 font-mono text-xs font-semibold tracking-[0.16em] text-accent-soft uppercase">
                 {group.title}
               </p>
               <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">

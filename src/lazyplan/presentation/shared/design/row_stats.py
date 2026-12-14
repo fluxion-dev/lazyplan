@@ -1,10 +1,10 @@
 """Fixed-width slots for tree rows.
 
 The row renderer keeps the title flexible and reserves fixed right-aligned
-slots for progress and the status rail. The status mark owns the last two
-cells of the row, so the ID and title lead and the state stays in one column.
+slots for progress and the status rail. The status mark owns the last cell
+of the row, so the ID and title lead and the state stays in one column.
 ``stats_layout`` chooses the visible slots from the row width and kind; it
-never depends on the mark or the emoji mode.
+never depends on the mark.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ class StatSlot:
 
 SLOTS: dict[str, StatSlot] = {
     "progress": StatSlot("progress", 5, 0, "right"),
-    # The right rail holds one mark: two cells for emoji, one for the fallback.
+    # The right rail holds one single-cell mark.
     "state": StatSlot("state", RAIL_WIDTH, 1, "right"),
     # Draft rows spell out their one word state ("revising") in the same rail.
     "draft_state": StatSlot("draft_state", 8, 1, "right"),
@@ -83,7 +83,7 @@ def _slot_text(stats: RowStats, key: str) -> str:
 
 
 def _aligned(text: str, slot: StatSlot) -> str:
-    """Pad to the slot in display cells, so an emoji keeps a two-cell rail."""
+    """Pad to the slot in display cells."""
     gap = " " * max(0, slot.width - cell_width(text))
     return gap + text if slot.align == "right" else text + gap
 

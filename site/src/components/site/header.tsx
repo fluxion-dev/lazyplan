@@ -1,4 +1,5 @@
-import { Menu } from "lucide-react"
+import { useEffect, useState } from "react"
+import { Menu, Moon, Sun } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,12 +12,48 @@ import {
 } from "@/components/ui/sheet"
 import { NAV_LINKS } from "@/data/site"
 
+const THEME_KEY = "lp-theme"
+
+function ThemeToggle() {
+  // Dark-default initial state matches the prerendered markup; the real
+  // class (set pre-paint in index.html) is read only after hydration.
+  const [dark, setDark] = useState(true)
+
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"))
+  }, [])
+
+  function toggleTheme() {
+    const next = !document.documentElement.classList.contains("dark")
+    document.documentElement.classList.toggle("dark", next)
+    document.documentElement.style.colorScheme = next ? "dark" : "light"
+    try {
+      localStorage.setItem(THEME_KEY, next ? "dark" : "light")
+    } catch {
+      // Storage unavailable (private mode); the class still flips.
+    }
+    setDark(next)
+  }
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+    >
+      {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+    </Button>
+  )
+}
+
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-none focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
       >
         Skip to content
       </a>
@@ -26,7 +63,7 @@ export function Header() {
       >
         <a
           href="#top"
-          className="mr-auto inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground no-underline"
+          className="mr-auto inline-flex items-center gap-2 text-xl font-extrabold tracking-tight text-foreground uppercase no-underline"
         >
           <img
             src="./logo.svg"
@@ -36,8 +73,13 @@ export function Header() {
             className="size-8"
             aria-hidden="true"
           />
-          <span>
-            lazyplan<span className="text-brand-gold">.</span>
+          <span
+            style={{
+              fontFamily:
+                "'Archivo Narrow','Arial Narrow','Liberation Sans Narrow',sans-serif",
+            }}
+          >
+            lazyplan<span className="text-primary">.</span>
           </span>
         </a>
 
@@ -46,7 +88,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
@@ -55,6 +97,8 @@ export function Header() {
             <a href="#install">Install</a>
           </Button>
         </div>
+
+        <ThemeToggle />
 
         <Sheet>
           <SheetTrigger asChild>
@@ -76,7 +120,7 @@ export function Header() {
                 <SheetClose key={link.href} asChild>
                   <a
                     href={link.href}
-                    className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    className="flex min-h-11 items-center rounded-none px-3 font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:bg-accent hover:text-foreground"
                   >
                     {link.label}
                   </a>

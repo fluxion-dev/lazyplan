@@ -45,8 +45,8 @@ class TestDesignSystem(unittest.TestCase):
         self.assertEqual(design.status_word("doing"), "◐")
         self.assertEqual(design.status_word("done"), "●")
         self.assertEqual(design.status_word("todo", "ansi"), "\x1b[90m○\x1b[0m")
-        self.assertEqual(design.status_word("doing", "ansi"), "\x1b[33m◐\x1b[0m")
-        self.assertEqual(design.status_word("done", "ansi"), "\x1b[32m●\x1b[0m")
+        self.assertEqual(design.status_word("doing", "ansi"), "\x1b[94m◐\x1b[0m")
+        self.assertEqual(design.status_word("done", "ansi"), "\x1b[34m●\x1b[0m")
         self.assertEqual(design.status_word("todo", "rich"), "[dim]○[/]")
         self.assertEqual(design.status_word("doing", "rich"), "[yellow]◐[/]")
         self.assertEqual(design.status_word("done", "rich"), "[green]●[/]")
@@ -62,28 +62,40 @@ class TestDesignSystem(unittest.TestCase):
         self.assertTrue(design.task_label(t, dot="ansi").startswith("\x1b[90m○\x1b[0m T3"))
         self.assertNotIn("\x1b[", design.plan_label(p))
 
-    def test_rich_rows_end_with_one_emoji_per_state(self):
+    def test_ansi_palette_uses_cobalt_family(self):
+        # Ultramarine T13: accent headings are bright blue (94); the legacy
+        # cyan/green/yellow/red/white codes are gone from the setup/CLI map.
+        self.assertEqual(design.ANSI["reset"], "\x1b[0m")
+        self.assertEqual(design.ANSI["bold"], "\x1b[1m")
+        self.assertEqual(design.ANSI["dim"], "\x1b[2m")
+        self.assertEqual(design.ANSI["cyan"], "\x1b[94m")
+        for legacy in ("\x1b[36m", "\x1b[32m", "\x1b[33m", "\x1b[31m", "\x1b[97m"):
+            self.assertNotIn(legacy, design.ANSI.values())
+        self.assertEqual(design.STATUS_ANSI, {"todo": "90", "doing": "94", "done": "34"})
+
+    def test_help_names_ultramarine_themes(self):
+        self.assertIn("cycle ultramarine / ultramarine-light", help_mod.HELP_TEXT)
+        self.assertNotIn("cycle mocha / void / latte", help_mod.HELP_TEXT)
+
+    def test_rich_rows_end_with_one_glyph_per_state(self):
         s = Milestone(id=2, plan_id=1, title="S")
-        self.assertTrue(design.milestone_row(s).endswith("📝"))
+        self.assertTrue(design.milestone_row(s).endswith("○"))
         self.assertTrue(design.milestone_row(s).startswith("[dim]M2[/] "))
         self.assertIn("[bold]S[/]", design.milestone_row(s))
         t = Task(id=3, milestone_id=2, title="T")
-        self.assertTrue(design.task_row(t).endswith("📝"))
+        self.assertTrue(design.task_row(t).endswith("○"))
         self.assertTrue(design.task_row(t).startswith("[dim]T3[/] "))
         p = Plan(id=1, name="N")
-        self.assertTrue(design.plan_row(p).endswith("📝"))
+        self.assertTrue(design.plan_row(p).endswith("○"))
         self.assertTrue(design.plan_row(p).startswith("[dim]P1[/] "))
         for row in (design.milestone_row(s), design.task_row(t), design.plan_row(p)):
-            self.assertNotIn("📝 [dim]", row)
-            for glyph in ("○", "◐", "●", "?", "!", "⬜"):
-                self.assertNotIn(glyph, row)
+            self.assertNotIn("○ [dim]", row)
 
-    def test_rich_rows_fall_back_to_single_cell_glyphs(self):
+    def test_rich_rows_use_single_cell_glyphs(self):
         doing = Task(id=3, milestone_id=2, title="T", status=Status.DOING)
-        row = design.task_row(doing, emoji=False)
+        row = design.task_row(doing)
         self.assertTrue(row.startswith("[dim]T3[/] "))
         self.assertTrue(row.endswith("◐"))
-        self.assertNotIn("🔨", row)
 
     @unittest.skipUnless(Text is not None, "rich not installed")
     def test_task_row_reads_as_one_mark_id_and_title(self):
@@ -91,18 +103,18 @@ class TestDesignSystem(unittest.TestCase):
         plain = Text.from_markup(design.task_row(t, width=80)).plain
 
         self.assertTrue(plain.startswith("T3 Compact title"))
-        self.assertTrue(plain.endswith("📝"))
-        for stat in ("○", "◐", "●", "⚑", "◉", "▰", "▱", "@", "/", "!", "doing", "blocked"):
+        self.assertTrue(plain.endswith("○"))
+        for stat in ("◐", "●", "⚑", "◉", "▰", "▱", "@", "/", "!", "doing", "blocked"):
             self.assertNotIn(stat, plain)
 
     @unittest.skipUnless(Text is not None, "rich not installed")
-    def test_task_row_marks_attention_with_review_emoji(self):
+    def test_task_row_marks_attention_with_review_glyph(self):
         t = Task(id=3, milestone_id=2, title="Compact title")
 
         plain = Text.from_markup(design.task_row(t, attention=True, width=80)).plain
 
         self.assertTrue(plain.startswith("T3 Compact title"))
-        self.assertTrue(plain.endswith("🔍"))
+        self.assertTrue(plain.endswith("?"))
         self.assertNotIn("review", plain)
         self.assertNotIn("!", plain)
 
@@ -135,23 +147,21 @@ class TestDesignSystem(unittest.TestCase):
         self.assertTrue(label.startswith("○ T"))
         self.assertIn("[blocked]", label)
 
-    def test_rich_rows_show_doing_as_one_emoji(self):
+    def test_rich_rows_show_doing_as_one_glyph(self):
         p = Plan(id=1, name="N", status=Status.DOING)
         s = Milestone(id=2, plan_id=1, title="S", status=Status.DOING)
         t = Task(id=3, milestone_id=2, title="T", status=Status.DOING)
         for row in (design.plan_row(p), design.milestone_row(s), design.task_row(t)):
-            self.assertTrue(row.endswith("🔨"))
-            self.assertFalse(row.startswith("🔨"))
+            self.assertTrue(row.endswith("◐"))
+            self.assertFalse(row.startswith("◐"))
             self.assertNotIn("doing", row)
-            self.assertNotIn("◐", row)
 
     def test_plan_review_panel_reads_review_and_done_tasks_read_done(self):
         done_plan = Plan(id=4, name="Finished", status=Status.DONE)
         done_task = Task(id=5, milestone_id=1, title="Finished task", status=Status.DONE)
 
-        self.assertTrue(design.plan_row(done_plan, review=True).endswith("🔍"))
-        self.assertTrue(design.task_row(done_task).endswith("✅"))
-        self.assertTrue(design.task_row(done_task, emoji=False).endswith("●"))
+        self.assertTrue(design.plan_row(done_plan, review=True).endswith("?"))
+        self.assertTrue(design.task_row(done_task).endswith("●"))
 
     def test_progress_and_truncation(self):
         p = Plan(id=12, name="A very long plan title")
@@ -286,7 +296,7 @@ class TestDesignSystem(unittest.TestCase):
         p = Plan(id=1, name="N")
         row = design.plan_row(p, progress=(2, 5), attention=True)
         self.assertIn("2/5", row)
-        self.assertIn("🔍", row)
+        self.assertIn("?", row)
         self.assertNotIn("review", row)
         self.assertNotIn("!", row)
         self.assertNotIn("1c", row)
@@ -305,7 +315,7 @@ class TestDesignSystem(unittest.TestCase):
         hot = design.task_row(t, attention=True)
         self.assertNotIn("PR", bare)
         self.assertNotIn("1c", bare)
-        self.assertIn("🔍", hot)
+        self.assertIn("?", hot)
         self.assertNotIn("review", hot)
         self.assertNotIn("!", hot)
 

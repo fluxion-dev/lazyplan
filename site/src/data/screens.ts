@@ -13,7 +13,7 @@ export const HERO_COMPOSITE: Screen = {
   width: 2400,
   height: 1200,
   alt: "Wide lazyplan scene: the plan tree and its overview on the left, a dispatch transcript with lanes and wave capacity at the top right, and a source trail with commits and a merged pull request below it.",
-  caption: "Plan with an agent, dispatch the lanes, keep the proof.",
+  caption: "Plan with an agent, dispatch lanes, keep proof.",
 }
 
 export const SCREENS = {
@@ -23,7 +23,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Setup wizard on its welcome step, with the step rail on the left and the resolved database, templates, config, pointer, and state paths in the panel.",
-    caption: "First run asks where plans live and who they serve.",
+    caption: "First run asks where plans live and which agents they serve.",
   },
   "setup-review": {
     name: "setup-review",
@@ -31,7 +31,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Setup wizard on the review step, listing every database, config, skill, pointer, and agent profile file that Apply will write before anything changes.",
-    caption: "Review lists every file before Apply writes a byte.",
+    caption: "Review lists every file before Apply writes.",
   },
   update: {
     name: "update",
@@ -39,7 +39,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Update dialog showing the installed version, the latest release, the install method, and the Download and Later buttons.",
-    caption: "The taskbar badge opens a verified update.",
+    caption: "Taskbar badge opens a verified update.",
   },
   detail: {
     name: "detail",
@@ -47,7 +47,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Plan overview showing a plan's reason, scope, acceptance criteria, and milestones.",
-    caption: "The why, the what, and what done means.",
+    caption: "Why, what, and what done means.",
   },
   drafts: {
     name: "drafts",
@@ -55,7 +55,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Draft review screen with the plan document on the left and three anchored annotations on the right: a block comment on the plan why, a question on a task quote, and a change on an acceptance criterion.",
-    caption: "Leave anchored notes before the plan joins the queue.",
+    caption: "Anchored notes before the plan joins the queue.",
   },
   icons: {
     name: "icons",
@@ -71,7 +71,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Notification log overlay listing six timestamped entries with severities and sources, from setup and draft activity through warnings and a failing pull request check.",
-    caption: "Toasts become one readable session log.",
+    caption: "Toasts become one session log.",
   },
   dispatch: {
     name: "dispatch",
@@ -79,7 +79,7 @@ export const SCREENS = {
     width: 1604,
     height: 587,
     alt: "Terminal transcript of lpui dispatch showing waves, lane roles, registered worktrees, the capacity line, and the claim and worktree commands to run.",
-    caption: "Waves, lane capacity, worktrees, and one prompt per task.",
+    caption: "Waves, capacity, worktrees, and one prompt per task.",
   },
   worktrees: {
     name: "worktrees",
@@ -87,7 +87,7 @@ export const SCREENS = {
     width: 1604,
     height: 587,
     alt: "Terminal transcript of lpui plan worktree list and print showing the registered lane checkouts and the git worktree command for a new lane.",
-    caption: "Every lane gets its own checkout, registered by you.",
+    caption: "One checkout per lane, registered by you.",
   },
   "control-room": {
     name: "control-room",
@@ -95,7 +95,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Control room with the plan tree, a compact agents row with two claims, the needs line, an open question, approval drift, and a failed check.",
-    caption: "What needs you, before it blocks the loop.",
+    caption: "What needs you before it blocks the loop.",
   },
   "git-pane": {
     name: "git-pane",
@@ -119,7 +119,7 @@ export const SCREENS = {
     width: 1482,
     height: 587,
     alt: "Terminal transcript of lpui trace and lpui lint --strict linking acceptance criteria to tasks, commits, and pull requests, with a finding for a criterion that has no proving task.",
-    caption: "Every criterion keeps its proof.",
+    caption: "Each criterion keeps its proof.",
   },
   timeline: {
     name: "timeline",
@@ -127,7 +127,7 @@ export const SCREENS = {
     width: 1604,
     height: 904,
     alt: "Main shell with the timeline open under the plan tree, showing the selected milestone's task lanes with start positions and duration segments on a fixed time axis.",
-    caption: "The selected milestone across time.",
+    caption: "Selected milestone across time.",
   },
 } as const satisfies Record<string, Screen>
 

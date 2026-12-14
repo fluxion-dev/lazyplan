@@ -9,14 +9,14 @@ ModalScreen {
     width: 90%;
     max-width: 72;
     height: auto;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-modal-bg;
-    padding: 1 2;
+    padding: 1 1;
 }
 
 #dlg:focus-within {
-    border: round $lp-border-focus;
+    border: tall $lp-border-focus;
 }
 
 #dlg .form-title {
@@ -86,7 +86,7 @@ Screen.short #dlg.form-tall TextArea {
 #export-tree-scroll {
     height: 9;
     padding: 0 1;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
 }
 
 #export-tree {
@@ -108,10 +108,10 @@ Screen.short #dlg.form-tall TextArea {
 #help {
     width: 90%;
     height: 90%;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-modal-bg;
-    padding: 1 2;
+    padding: 1 1;
 }
 
 #help-scroll {
@@ -125,7 +125,7 @@ Screen.short #dlg.form-tall TextArea {
 
 #source-page {
     height: 1fr;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-surface-alt;
     padding: 0 1;
@@ -133,7 +133,7 @@ Screen.short #dlg.form-tall TextArea {
 
 #draft-page {
     height: 1fr;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-surface-alt;
     padding: 0 1;
@@ -151,7 +151,7 @@ Screen.short #dlg.form-tall TextArea {
 #draft-scroll {
     width: 3fr;
     height: 1fr;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
 }
@@ -164,7 +164,7 @@ Screen.short #dlg.form-tall TextArea {
     width: 2fr;
     height: 1fr;
     min-width: 28;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
 }
@@ -254,7 +254,7 @@ Screen.compact #draft-side {
 #source-tree-wrap {
     width: 1fr;
     min-width: 30;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
 }
@@ -262,7 +262,7 @@ Screen.compact #draft-side {
 #source-preview {
     width: 1fr;
     min-width: 30;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
 }
@@ -300,7 +300,7 @@ Screen.compact #source-head {
 
 #plan-diff-page {
     height: 1fr;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-surface-alt;
     padding: 0 1;
@@ -344,7 +344,7 @@ Screen.compact #source-head {
 
 #source-tree-wrap:focus-within,
 #source-preview:focus-within {
-    border: round $lp-border-focus;
+    border: tall $lp-border-focus;
 }
 
 #dlg Button, #help Button {
@@ -372,7 +372,7 @@ Screen.compact #source-head {
 
 #palette-list > .option-list--option-highlighted {
     background: $lp-cursor;
-    color: $lp-accent;
+    color: $foreground;
     text-style: bold;
 }
 
@@ -386,7 +386,7 @@ Screen.compact #source-head {
 
 #hub-page {
     height: 1fr;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-surface-alt;
     padding: 0 1;
@@ -399,7 +399,7 @@ Screen.compact #source-head {
 #hub-list-wrap {
     width: 1fr;
     min-width: 30;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
 }
@@ -407,7 +407,7 @@ Screen.compact #source-head {
 #hub-preview {
     width: 1fr;
     min-width: 30;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
 }
@@ -418,7 +418,7 @@ Screen.compact #source-head {
 
 #hub-list-wrap:focus-within,
 #hub-preview:focus-within {
-    border: round $lp-border-focus;
+    border: tall $lp-border-focus;
 }
 
 Screen.compact #hub-main {
@@ -445,7 +445,7 @@ Screen.compact #hub-preview {
 
 #hub-list > .option-list--option-highlighted {
     background: $lp-cursor;
-    color: $lp-accent;
+    color: $foreground;
     text-style: bold;
 }
 
@@ -459,7 +459,7 @@ Screen.compact #hub-preview {
 
 #setup-page {
     height: 1fr;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-surface-alt;
     padding: 0 1;
@@ -498,7 +498,7 @@ Screen.compact #hub-preview {
 #setup-rail {
     width: 26;
     min-width: 18;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
     padding: 0 1;
     margin-right: 1;
@@ -516,7 +516,7 @@ Screen.compact #hub-preview {
 
 #setup-rail-list > .option-list--option-highlighted {
     background: $lp-cursor;
-    color: $lp-accent;
+    color: $foreground;
     text-style: bold;
 }
 
@@ -558,7 +558,7 @@ Screen.compact #hub-preview {
 
 #setup-placement-list > .option-list--option-highlighted {
     background: $lp-cursor;
-    color: $lp-accent;
+    color: $foreground;
     text-style: bold;
 }
 
@@ -708,7 +708,7 @@ Screen.short #setup-copy {
 
 #log-page {
     height: 1fr;
-    border: round $lp-border;
+    border: tall $lp-border;
     border-title-color: $lp-accent;
     background: $lp-surface-alt;
     padding: 0 1;
@@ -727,12 +727,12 @@ Screen.short #setup-copy {
 #log-scroll {
     height: 1fr;
     padding: 0 1;
-    border: round $lp-border-muted;
+    border: tall $lp-border-muted;
     border-title-color: $lp-text-muted;
 }
 
 #log-scroll:focus-within {
-    border: round $lp-border-focus;
+    border: tall $lp-border-focus;
 }
 
 #log-list {
@@ -746,7 +746,7 @@ Screen.short #setup-copy {
 
 #log-list > .option-list--option-highlighted {
     background: $lp-cursor;
-    color: $lp-accent;
+    color: $foreground;
     text-style: bold;
 }
 

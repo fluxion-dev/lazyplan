@@ -12,7 +12,7 @@ from ....core.entities import Milestone, Plan, PlanDraft, Task
 from ....core.policies.planning import progress_counts
 from ....services.stats import attention_reasons
 from ..size import classes_for
-from ..views.rows import RowSpec, draft_spec
+from ..views.rows import RowSpec, draft_spec, row_text
 from .expansion import ExpansionMixin
 from .filtering import TreeFilter
 from .lazy_branches import LazyBranchMixin
@@ -159,7 +159,10 @@ class TreeController(ExpansionMixin, LazyBranchMixin, ReconcileMixin, PollMixin)
             return
         for key, spec in app._row_specs.items():
             target = drafts if key[0] == "draft" else tree
-            self.render_row(key, spec, target)
+            text = self.render_row(key, spec, target)
+            node = app._row_nodes.get(key)
+            if node is not None:
+                node.set_label(row_text(text))
         for widget in trees:
             cast("FoldTree", widget).reflow()
         cast("FoldTree", drafts).reflow()
@@ -348,6 +351,6 @@ class TreeController(ExpansionMixin, LazyBranchMixin, ReconcileMixin, PollMixin)
 
     def render_row(self, key: tuple[str, int], spec: RowSpec, tree: Tree) -> str:
         """Render and cache one row at the current tree width."""
-        text = spec.markup(self.row_width(tree, spec.depth), emoji=self.app.state.emoji)
+        text = spec.markup(self.row_width(tree, spec.depth))
         self.app._row_labels[key] = text
         return text

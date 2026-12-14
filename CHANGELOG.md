@@ -13,6 +13,10 @@ documented on the [GitHub releases page](https://github.com/fluxion-dev/lazyplan
 
 ### Fixed
 
+- **The setup wizard's Apply button no longer clips its last letter.** The
+  primary button kept its `Next` width when the label became `Apply` on the
+  Review step, and every wizard button had zero spare cells; wizard buttons
+  now reserve a spare cell while staying one row high.
 - **Pipx self-upgrade pins the install interpreter.** `lpui upgrade` for
   pipx installs now passes the venv interpreter to pipx
   (`PIPX_DEFAULT_PYTHON` and `--python`) so the upgrade no longer fails

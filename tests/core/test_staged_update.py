@@ -210,10 +210,9 @@ class TestApply(unittest.TestCase):
         with mock.patch.object(update_stage.shutil, "which", return_value="/usr/bin/pipx"):
             update_stage.apply_update(update, self.home, runner=pipx_runner, installed="0.27.0")
         command = pipx_runner.call_args[0][0]
-        self.assertEqual(
-            command[:3],
-            ["pipx", "install", str(update_stage.wheel_path(update, self.home))],
-        )
+        self.assertEqual(command[:2], ["pipx", "install"])
+        self.assertEqual(command[2], "--python")
+        self.assertEqual(command[4], str(update_stage.wheel_path(update, self.home)))
         self.assertEqual(command[-1], "--force")
         venv = update_stage.StagedUpdate(VERSION, VENV, FILENAME, URL, SHA, len(WHEEL), 1000.0)
         venv_runner = runner()

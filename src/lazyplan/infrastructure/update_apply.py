@@ -118,7 +118,7 @@ def build_apply_plan(
         if is_windows:
             command = _windows_pipx_command(install, python, wheel)
         else:
-            command = (pipx, "install", str(wheel), "--force")
+            command = (pipx, "install", "--python", python, str(wheel), "--force")
     elif update.method == UV:
         uv = shutil.which("uv") or ""
         if not uv:

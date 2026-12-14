@@ -174,6 +174,8 @@ class TestApplyPlan(unittest.TestCase):
             )
         wheel = str(update_stage.wheel_path(update, self.home))
         self.assertNotIn("--backend", plan.command)
+        python = "/home/u/.local/share/pipx/venvs/lazyplan-tui/bin/python"
+        self.assertEqual(plan.command[2:4], ("--python", python))
         self.assertEqual(plan.command[-2:], (wheel, "--force"))
 
     def test_log_path_is_unique_and_under_the_logs_dir(self) -> None:

@@ -3,6 +3,18 @@
 Notable user-facing changes to lazyplan (`lpui`). Releases before 0.26.0 are
 documented on the [GitHub releases page](https://github.com/fluxion-dev/lazyplan/releases).
 
+## Unreleased
+
+### Fixed
+
+- **Pipx self-upgrade pins the install interpreter.** `lpui upgrade` for
+  pipx installs now passes the venv interpreter to pipx
+  (`PIPX_DEFAULT_PYTHON` and `--python`) so the upgrade no longer fails
+  when pipx's own interpreter sits under a group/world-writable path
+  such as a hosted tool cache. The release tool-install smoke passes
+  the same trusted interpreter through to the previous release's
+  upgrade, and pipx installs again in that smoke.
+
 ## v0.52.7 — 2026-12-14
 
 ### Changed

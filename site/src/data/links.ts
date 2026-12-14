@@ -4,7 +4,10 @@ export const DOCS_URL = `${REPO_URL}/blob/main/docs/usage.md`
 export const RELEASES_URL = `${REPO_URL}/releases`
 export const PYPI_URL = "https://pypi.org/project/lazyplan-tui/"
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`
-export const INSTALL_COMMAND = "pipx install lazyplan-tui"
+export const INSTALL_COMMANDS = [
+  { label: "uv", command: "uv tool install lazyplan-tui" },
+  { label: "pipx", command: "pipx install lazyplan-tui" },
+] as const
 
 export const RELEASE_BADGE = `https://img.shields.io/github/v/release/fluxion-dev/lazyplan?v=${VERSION}`
 export const PYPI_BADGE = `https://img.shields.io/pypi/v/lazyplan-tui?v=${VERSION}`

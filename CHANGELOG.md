@@ -5,6 +5,12 @@ documented on the [GitHub releases page](https://github.com/fluxion-dev/lazyplan
 
 ## Unreleased
 
+### Changed
+
+- **Install docs present uv and pipx as alternatives.** The README, usage
+  guide, and site label both `uv tool install lazyplan-tui` and
+  `pipx install lazyplan-tui`; the site offers a copyable command for each.
+
 ### Fixed
 
 - **Pipx self-upgrade pins the install interpreter.** `lpui upgrade` for

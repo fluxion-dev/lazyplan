@@ -123,7 +123,7 @@ export const COPY = {
   install: {
     eyebrow: "Install",
     title: "Get the plan into your terminal.",
-    intro: "Python 3.11+. Linux, macOS, Windows.",
+    intro: "Pick uv or pipx. Python 3.11+. Linux, macOS, Windows.",
   },
   cta: {
     title: "Bring your plan into focus.",

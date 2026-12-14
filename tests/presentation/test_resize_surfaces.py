@@ -23,7 +23,7 @@ from lazyplan.store import Store
 try:
     from rich.cells import cell_len
     from textual.containers import VerticalScroll
-    from textual.widgets import Markdown, Static
+    from textual.widgets import Button, Markdown, Static
 
     from lazyplan.presentation.tui import create_app
     from lazyplan.presentation.tui.screens import (
@@ -61,7 +61,7 @@ try:
     from lazyplan.presentation.tui.screens.source import SourceScreen
 except ImportError:  # pragma: no cover - textual not installed
     cell_len = None  # type: ignore[assignment]
-    Static = Markdown = VerticalScroll = None  # type: ignore[assignment,misc]
+    Static = Markdown = VerticalScroll = Button = None  # type: ignore[assignment,misc]
     create_app = None  # type: ignore[assignment]
     HealthScreen = HelpScreen = PaletteScreen = None  # type: ignore[assignment]
     ReleaseNotesScreen = SetupWizardScreen = TextScreen = UpdateScreen = None  # type: ignore[assignment]
@@ -539,6 +539,70 @@ class SetupResizeTest(unittest.IsolatedAsyncioTestCase):
                 focused = app.focused
                 if focused is not None:
                     self.assertIn(screen.query_one("#setup-page"), focused.ancestors)
+
+    def _assert_wizard_button_fits(self, screen: Any, button: Any, where: str) -> None:
+        """A wizard button label needs a spare cell inside its content width."""
+        label = str(button.label)
+        line_pad = button.styles.line_pad
+        room = button.content_size.width - 2 * line_pad
+        spare = room - cell_len(label)
+        self.assertGreaterEqual(
+            spare,
+            1,
+            f"{where}: #{button.id} label={label!r} content={button.content_size.width} "
+            f"line_pad={line_pad} spare={spare}",
+        )
+        self.assertEqual(button.size.height, 1, f"{where}: #{button.id} height")
+        ancestor_ids = {ancestor.id for ancestor in button.ancestors}
+        container = screen.query_one(
+            "#setup-actions" if "setup-actions" in ancestor_ids else "#setup-panel"
+        )
+        region, box = button.region, container.region
+        self.assertGreaterEqual(region.x, box.x, f"{where}: #{button.id} left")
+        self.assertGreaterEqual(region.y, box.y, f"{where}: #{button.id} top")
+        self.assertLessEqual(
+            region.x + region.width, box.x + box.width, f"{where}: #{button.id} right"
+        )
+        self.assertLessEqual(
+            region.y + region.height, box.y + box.height, f"{where}: #{button.id} bottom"
+        )
+
+    async def test_the_setup_wizard_buttons_have_a_spare_cell(self) -> None:
+        for size in SIZES:
+            session = self.session()
+            session.set_agents(["opencode"])
+            session.set_hooks_mode("off")
+            for item in session.pending:
+                session.set_integration(item.id, "defer")
+            app = create_app(self.db)
+            async with app.run_test(size=size) as pilot:
+                await pilot.pause()
+                screen = SetupWizardScreen(session)
+                app.push_screen(screen)
+                await pilot.pause()
+                for _step in range(len(screen._steps) + 1):
+                    where = f"{size} step={screen.step.key}"
+                    with self.subTest(where=where):
+                        for button in screen.query(Button):
+                            self._assert_wizard_button_fits(screen, button, where)
+                        primary = screen.query_one("#setup-next", Button)
+                        primary.focus()
+                        await pilot.pause()
+                        self._assert_wizard_button_fits(screen, primary, f"{where} focused")
+                    if screen.step.key == "review":
+                        break
+                    await screen.action_next()
+                    await pilot.pause()
+                    await pilot.pause()
+                if size == (80, 24):
+                    screen.query_one("#setup-next", Button).press()
+                    await pilot.pause()
+                    await pilot.app.workers.wait_for_complete()
+                    await pilot.pause()
+                    with self.subTest(where=f"{size} after-apply"):
+                        primary = screen.query_one("#setup-next", Button)
+                        self.assertEqual(str(primary.label), "Close")
+                        self._assert_wizard_button_fits(screen, primary, f"{size} Close")
 
 
 class ModalResizeTest(_SurfaceCase):

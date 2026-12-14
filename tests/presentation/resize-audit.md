@@ -12,8 +12,8 @@ PYTHONPATH=src python -m unittest tests.presentation.test_resize_surfaces
 ```
 
 `tests.presentation.test_resize_surfaces` holds one matrix per surface group.
-Each finding below started as an `expectedFailure` case; the decorator was
-removed with its fix, so a regression now fails the suite.
+Each finding below started as a failing case; the failing marker was removed
+with its fix, so a regression now fails the suite.
 
 ## Findings
 
@@ -26,6 +26,7 @@ removed with its fix, so a regression now fails the suite.
 | R5 | command palette | 40×24 | the title label keeps its auto width (50 cells) inside a 38-cell dialog and clips | T462, fixed |
 | R6 | export picker | 40×24 | the long export title keeps its auto width, so the dialog reports 65 cells in a 38-cell box | T462, fixed |
 | R7 | source | any→any | resizing re-rendered the diff with `reset_page`, sending a paged diff back to its first page | T461, fixed |
+| R8 | setup wizard | Review step, all sizes | `Apply` lost its last letter: switching the primary label from `Next` kept the `Next` auto width (6 content cells for a 5-cell label, minus `line-pad` 1 ×2 = spare −1), and every wizard button had zero spare cells | P3 T22/T23, fixed |
 
 ## Verified by the matrix (no fix needed)
 
@@ -36,7 +37,7 @@ removed with its fix, so a regression now fails the suite.
 | preview | Markdown re-wraps at every width, selection survives, scroll stays inside the new maximum |
 | source | stacked below 100 columns, side-by-side above, cursor and diff page survive |
 | plan diff | body re-wraps, page position stays valid |
-| setup wizard | rail hides below 80 columns, rail/content split reflows, `compact`/`wide`/`short` stay current |
+| setup wizard | rail hides below 80 columns, rail/content split reflows, `compact`/`wide`/`short` stay current, every button label keeps ≥1 spare cell inside its container at one row high |
 | help / release notes / health / update / confirm / filter / criterion | dialog fits and keeps focus at 40 and 160 columns |
 | export picker size classes | the app keeps `compact`/`wide` current on the modal |
 

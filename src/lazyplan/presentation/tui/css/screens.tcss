@@ -636,6 +636,18 @@ Screen.compact #setup-panel .setup-row Input {
     border: none;
 }
 
+/* Min-widths = label cells + padding 2 + line-pad 2 + spare 2 (panel) so the
+   label keeps a spare cell after Textual's Button line-pad (TCSS cannot set
+   line-pad: 0). Labels live in screens/setup_support.py and setup_panels.py;
+   the resize spare-cell test fails if they outgrow these widths. */
+#setup-panel #setup-recheck {
+    min-width: 13;
+}
+
+#setup-panel #setup-roles-reset {
+    min-width: 34;
+}
+
 #setup-errors {
     height: auto;
     color: $lp-status-blocked;
@@ -662,6 +674,23 @@ Screen.compact #setup-panel .setup-row Input {
     padding: 0 1;
     margin-right: 1;
     border: none;
+}
+
+/* Min-widths = label cells + padding 2 + line-pad 2 + spare 1 (footer), sized
+   so Back + primary + Finish later still fit a 40-column terminal. The wider
+   primary min-width also covers the Next->Apply label switch, which keeps
+   the Next auto width. Label widths: Back 4, Apply/Close 5, Finish later 12 —
+   see the comment above #setup-recheck for why these numbers exist. */
+#setup-actions #setup-back {
+    min-width: 9;
+}
+
+#setup-actions #setup-next {
+    min-width: 10;
+}
+
+#setup-actions #setup-later {
+    min-width: 17;
 }
 
 #setup-page Input {

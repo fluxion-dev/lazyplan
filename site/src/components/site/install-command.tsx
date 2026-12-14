@@ -5,7 +5,7 @@ import { Check, Copy, Terminal } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { COPY, INSTALL_COMMAND } from "@/data/site"
+import { COPY, INSTALL_COMMANDS } from "@/data/site"
 
 import { Section } from "./section"
 
@@ -26,31 +26,33 @@ function legacyCopy(text: string): boolean {
   }
 }
 
+type InstallCommand = (typeof INSTALL_COMMANDS)[number]
+
 export function InstallCommand() {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<InstallCommand["label"] | "">("")
   const [status, setStatus] = useState("")
 
-  async function copyCommand() {
+  async function copyCommand(item: InstallCommand) {
     let ok = false
     if (window.isSecureContext && navigator.clipboard) {
       try {
-        await navigator.clipboard.writeText(INSTALL_COMMAND)
+        await navigator.clipboard.writeText(item.command)
         ok = true
       } catch {
-        ok = legacyCopy(INSTALL_COMMAND)
+        ok = legacyCopy(item.command)
       }
     } else {
-      ok = legacyCopy(INSTALL_COMMAND)
+      ok = legacyCopy(item.command)
     }
 
-    setCopied(ok)
+    setCopied(ok ? item.label : "")
     setStatus(
       ok
         ? "Copied to clipboard."
         : "Copy failed — select the command and copy it manually."
     )
     window.setTimeout(() => {
-      setCopied(false)
+      setCopied("")
       setStatus("")
     }, 2000)
   }
@@ -71,27 +73,41 @@ export function InstallCommand() {
         {COPY.install.intro}
       </p>
 
-      <Card className="relative mx-auto max-w-md overflow-hidden border-border bg-card text-left">
+      <Card className="relative mx-auto max-w-lg overflow-hidden border-border bg-card text-left">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-primary" />
-        <CardContent className="flex items-center gap-2">
-          <Terminal className="size-5 shrink-0 text-accent-soft" aria-hidden="true" />
-          <code
-            id="install-cmd"
-            className="min-w-0 flex-1 truncate font-mono text-sm text-foreground"
-          >
-            {INSTALL_COMMAND}
-          </code>
-          <Button
-            id="install-copy"
-            type="button"
-            size="default"
-            onClick={copyCommand}
-          >
-            {copied ? <Check /> : <Copy />}
-            {copied ? "Copied" : "Copy"}
-          </Button>
+        <CardContent className="flex flex-col gap-3">
+          {INSTALL_COMMANDS.map((item) => (
+            <div key={item.label} className="flex items-center gap-2">
+              <Terminal
+                className="size-5 shrink-0 text-accent-soft"
+                aria-hidden="true"
+              />
+              <span className="w-10 shrink-0 font-mono text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {item.label}
+              </span>
+              <code
+                id={`install-cmd-${item.label}`}
+                className="min-w-0 flex-1 truncate font-mono text-sm text-foreground"
+              >
+                {item.command}
+              </code>
+              <Button
+                id={`install-copy-${item.label}`}
+                type="button"
+                size="default"
+                onClick={() => copyCommand(item)}
+              >
+                {copied === item.label ? <Check /> : <Copy />}
+                {copied === item.label ? "Copied" : "Copy"}
+              </Button>
+            </div>
+          ))}
         </CardContent>
       </Card>
+      <p className="mt-4 text-sm text-muted-foreground">
+        Pick one — uv or pipx. Both install the same release into an isolated
+        environment and update with <code className="font-mono text-foreground">lpui upgrade</code>.
+      </p>
       <span
         id="install-copy-status"
         role="status"

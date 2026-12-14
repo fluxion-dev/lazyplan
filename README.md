@@ -16,14 +16,19 @@ draft, take anchored review notes, and only then join the queue.
 
 ## Install
 
+With uv:
+
 ```bash
 uv tool install lazyplan-tui
-pipx install lazyplan-tui
-
-lpui --help
 ```
 
-Run one of the two installs; both are isolated and self-update with
+Or with pipx:
+
+```bash
+pipx install lazyplan-tui
+```
+
+Then `lpui --help`. Pick one: both are isolated and self-update with
 `lpui upgrade`. If `lpui` is not on PATH, run `uv tool update-shell` after a uv
 install or `pipx ensurepath` after a pipx install, then open a new terminal.
 

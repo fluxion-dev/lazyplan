@@ -263,6 +263,20 @@ class TestRunners(unittest.TestCase):
         self.assertEqual(run.call_count, 2)
         self.assertIn("--force", run.call_args[0][0])
 
+    def test_pipx_upgrade_pins_the_running_interpreter(self):
+        bad = mock.Mock(returncode=1, stderr="", stdout="nope")
+        good = mock.Mock(returncode=0)
+        with (
+            mock.patch.dict(os.environ, {}, clear=True),
+            mock.patch.object(upgrade.shutil, "which", return_value="/usr/bin/pipx"),
+            mock.patch.object(upgrade.subprocess, "run", side_effect=[bad, good]) as run,
+        ):
+            upgrade.upgrade_pipx("0.16.0", installed="0.15.0")
+        for call in run.call_args_list:
+            self.assertEqual(call.kwargs["env"]["PIPX_DEFAULT_PYTHON"], sys.executable)
+        fallback = run.call_args_list[1][0][0]
+        self.assertEqual(fallback[1:4], ["install", "--python", sys.executable])
+
     def test_pipx_upgrade_failure_raises(self):
         bad = mock.Mock(returncode=1, stderr="boom", stdout="")
         with (

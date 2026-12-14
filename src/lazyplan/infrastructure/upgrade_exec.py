@@ -46,7 +46,9 @@ def _command_log(
     return f"; log: {path}"
 
 
-def _run_install(method: str, cmds: list[list[str]], timeout: float) -> None:
+def _run_install(
+    method: str, cmds: list[list[str]], timeout: float, env: dict[str, str] | None = None
+) -> None:
     """Run each command until one succeeds; raise with the last log."""
     from .upgrade import UpgradeError
 
@@ -55,7 +57,12 @@ def _run_install(method: str, cmds: list[list[str]], timeout: float) -> None:
     for cmd in cmds:
         try:
             out = subprocess.run(
-                cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout
+                cmd,
+                capture_output=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout,
+                env=env,
             )
         except OSError as exc:
             log = _command_log("upgrade", method, cmd, None, stderr=str(exc))
@@ -85,13 +92,20 @@ def upgrade_pipx(
     require_newer(version, installed)
     if shutil.which("pipx") is None:
         raise UpgradeError("pipx is not on PATH")
+    # pipx refuses interpreters under group/world-writable paths (its own
+    # interpreter may sit in one, e.g. a hostedtoolcache). Pin the running
+    # venv's interpreter so pipx reuses the interpreter this install was
+    # built with instead of defaulting to its own.
+    env = dict(os.environ)
+    env.setdefault("PIPX_DEFAULT_PYTHON", sys.executable)
     _run_install(
         PIPX,
         [
             ["pipx", "upgrade", PYPI_PKG, "--pip-args", f"=={version}"],
-            ["pipx", "install", f"{PYPI_PKG}=={version}", "--force"],
+            ["pipx", "install", "--python", sys.executable, f"{PYPI_PKG}=={version}", "--force"],
         ],
         timeout,
+        env=env,
     )
 
 

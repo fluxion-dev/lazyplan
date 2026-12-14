@@ -197,6 +197,10 @@ done
 PIPX_PYTHON_ARG=""
 if [[ -n "$PIPX_PYTHON" ]]; then
   PIPX_PYTHON_ARG="--python $PIPX_PYTHON"
+  # `lpui upgrade` spawns pipx itself, without our --python flag; the
+  # environment default makes those child calls inherit the same
+  # trusted interpreter (already-released binaries included).
+  export PIPX_DEFAULT_PYTHON="$PIPX_PYTHON"
 fi
 
 if [[ -n "$WHEEL" ]]; then

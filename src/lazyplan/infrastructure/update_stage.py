@@ -359,7 +359,7 @@ def _install_command(update: StagedUpdate, home: str | Path | None, exe: str) ->
     if update.method == PIPX:
         if shutil.which("pipx") is None:
             raise StageError("pipx is not on PATH")
-        return ["pipx", "install", wheel, "--force"]
+        return ["pipx", "install", "--python", exe, wheel, "--force"]
     if update.method == UV:
         uv = shutil.which("uv")
         if uv is None:

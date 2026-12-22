@@ -266,8 +266,9 @@ class TestRunners(unittest.TestCase):
     def test_pipx_upgrade_pins_the_running_interpreter(self):
         bad = mock.Mock(returncode=1, stderr="", stdout="nope")
         good = mock.Mock(returncode=0)
+        env = {key: value for key, value in os.environ.items() if key != "PIPX_DEFAULT_PYTHON"}
         with (
-            mock.patch.dict(os.environ, {}, clear=True),
+            mock.patch.dict(os.environ, env, clear=True),
             mock.patch.object(upgrade.shutil, "which", return_value="/usr/bin/pipx"),
             mock.patch.object(upgrade.subprocess, "run", side_effect=[bad, good]) as run,
         ):

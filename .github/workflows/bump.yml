@@ -72,7 +72,21 @@ jobs:
             echo "error: no gate run was dispatched for $BRANCH" >&2
             exit 1
           fi
-          gh run watch "$RUN_ID" --exit-status
+          if ! gh run watch "$RUN_ID" --exit-status; then
+            # A hosted macOS job that never acquires a runner is cancelled
+            # after ~15 minutes in queue with no steps run; that infra
+            # cancellation is what failed the 2026-12-14 bump. Rerun the
+            # failed jobs once for a cancelled run only. A run that
+            # executed and failed is a real gate failure: never retry it.
+            CONCLUSION="$(gh run view "$RUN_ID" --json conclusion --jq '.conclusion // empty')"
+            if [[ "$CONCLUSION" != "cancelled" ]]; then
+              echo "error: dispatched gates run $RUN_ID concluded $CONCLUSION" >&2
+              exit 1
+            fi
+            echo "dispatched gates run $RUN_ID was cancelled before running; rerunning failed jobs once"
+            gh run rerun "$RUN_ID" --failed
+            gh run watch "$RUN_ID" --exit-status
+          fi
           SHA="$(git rev-parse HEAD)"
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
             -f state=success -f context=gates \

@@ -3,6 +3,15 @@
 Notable user-facing changes to lazyplan (`lpui`). Releases before 0.26.0 are
 documented on the [GitHub releases page](https://github.com/fluxion-dev/lazyplan/releases).
 
+## Unreleased
+
+### Fixed
+
+- **A pipx upgrade no longer crashes when the home directory cannot be
+  found.** Writing the upgrade log used to abort the upgrade on Windows
+  processes with no home variable set; the log failure is now ignored
+  and the upgrade result is reported instead.
+
 ## v0.52.8 — 2026-12-14
 
 ### Changed

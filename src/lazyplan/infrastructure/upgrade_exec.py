@@ -41,7 +41,9 @@ def _command_log(
             stdout=_text(stdout),
             stderr=_text(stderr),
         )
-    except OSError:
+    except (OSError, RuntimeError):
+        # Path.home() raises RuntimeError on Windows when no home variable
+        # is set; a missing log must not mask the upgrade result.
         return ""
     return f"; log: {path}"
 
